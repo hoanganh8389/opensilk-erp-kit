@@ -1,5 +1,7 @@
 # OpenSilk ERP Kit
 
+**English** · [Tiếng Việt](README.vi.md)
+
 ### Build an ERP with your AI agent. Connected apps on one spine, not one giant generated monolith.
 
 **Aim to use up to 90% fewer AI tokens than generating an ERP from scratch. Own your code. Own your data.**
@@ -65,7 +67,7 @@ Needs: `sales`, `purchasing`, `inventory`, `accounting`, `customers`, `pos`, `fi
 
 ## Notes
 
-- Source documentation is partly in Vietnamese; agents read it fine and answer in your language. English source docs are on the roadmap, then a Vietnamese edition of this kit.
+- Source documentation is partly in Vietnamese; agents read it fine and answer in your language. English source docs are on the roadmap.
 - Focused kits: [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit), [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit); any other app: [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit).
 - This kit does not give accounting, tax or legal advice. Have an accountant review posting rules and reports before production use.
 
