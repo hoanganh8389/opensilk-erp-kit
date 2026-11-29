@@ -1,0 +1,401 @@
+{
+  "schema": "opensilk_registry@2",
+  "kit": {
+    "id": "opensilk-erp-kit",
+    "title": "OpenSilk ERP Kit — sales, purchasing, inventory, accounting and customers on one spine"
+  },
+  "note": "Only what is listed here is verified. Status values come from each source's own docs at the pinned commit; re-read them in the vendored copy before relying on a capability.",
+  "node": ">=22.12",
+  "sources": {
+    "open-silk": {
+      "role": "core",
+      "repo": "https://github.com/hoanganh8389/open-silk.git",
+      "ref": "v0.7.0",
+      "commit": "c99c03dae647193b15b0895eb14a1960697d24a2",
+      "license": "GPL-2.0-or-later",
+      "readFirst": [
+        "AGENTS.md",
+        "README.md",
+        "docs/FOUNDATION.md",
+        "docs/ARCHITECTURE.md"
+      ],
+      "packages": {
+        "@bizcity/contracts": {
+          "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.7.0/bizcity-contracts-0.7.0.tgz",
+          "sha256": "66768b6a9c1eaf32cc8b517c7a690bbd8b07a9c06ce1590da834289ef8b015c2"
+        },
+        "@bizcity/platform": {
+          "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.7.0/bizcity-platform-0.7.0.tgz",
+          "sha256": "3fce0089630c870d7e29c9f3fb4158118980a152381b1d8ec8fb76b5c2eeba79"
+        },
+        "@bizcity/module-sdk": {
+          "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.7.0/bizcity-module-sdk-0.7.0.tgz",
+          "sha256": "eebdb851ece9f5b8df7f261a48d5f48b84e54c51b61d2d7cbd2a97367092b893"
+        },
+        "@bizcity/web-shell": {
+          "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.7.0/bizcity-web-shell-0.7.0.tgz",
+          "sha256": "6e4321a214b469d82195e18bce015df619c58a5d0fc77ef2f407c84776345775"
+        }
+      }
+    },
+    "open-ketoan": {
+      "role": "app",
+      "repo": "https://github.com/hoanganh8389/open-ketoan.git",
+      "ref": "main",
+      "commit": "25149f98c6ee3949c1d8b9a20c5d0e9480d6be4d",
+      "license": "GPL-2.0-or-later",
+      "readFirst": [
+        "AGENTS.md",
+        "README.md",
+        "docs/00-CANON.md",
+        "skills/README.md",
+        "skills/open-ketoan-standard/SKILL.md"
+      ],
+      "packages": {}
+    },
+    "open-cake": {
+      "role": "app",
+      "repo": "https://github.com/hoanganh8389/open-cake.git",
+      "ref": "main",
+      "commit": "627d8cdf21090744d62db4231b5fd72237082aad",
+      "license": "GPL-2.0-or-later",
+      "readFirst": [
+        "AGENTS.md",
+        "README.md",
+        "docs/00-CANON.md",
+        "docs/contracts/README.md"
+      ],
+      "packages": {}
+    }
+  },
+  "capabilities": {
+    "module": {
+      "source": "open-silk",
+      "title": "Declarative business module (manifest, dependencies, lifecycle)",
+      "status": "partial",
+      "packages": [
+        "@bizcity/module-sdk"
+      ],
+      "read": [
+        "packages/module-sdk/src/index.ts",
+        "packages/module-sdk/src/manifest.ts",
+        "packages/module-sdk/src/vong-doi.ts"
+      ],
+      "limits": "A business module imports only @bizcity/module-sdk; it does not import @bizcity/platform internals or touch the database directly."
+    },
+    "actions-api": {
+      "source": "open-silk",
+      "title": "Actions, REST and list queries (defineAction / defineListAction)",
+      "status": "available",
+      "packages": [
+        "@bizcity/platform",
+        "@bizcity/contracts"
+      ],
+      "read": [
+        "packages/platform/src/core/actions.ts",
+        "packages/platform/src/core/list-query.ts",
+        "packages/platform/README.md"
+      ]
+    },
+    "authz": {
+      "source": "open-silk",
+      "title": "Roles, permissions and scopes",
+      "status": "partial",
+      "packages": [
+        "@bizcity/platform"
+      ],
+      "read": [
+        "packages/platform/src/core/authz/index.ts",
+        "packages/platform/src/core/authz/types.ts"
+      ]
+    },
+    "master-data": {
+      "source": "open-silk",
+      "title": "Immutable identities (item_id ULID), versioned codes, smallest-unit quantities",
+      "status": "partial",
+      "packages": [
+        "@bizcity/contracts",
+        "@bizcity/platform"
+      ],
+      "read": [
+        "docs/adr/ADR-0001-ranh-gioi-master-data.md",
+        "docs/adr/ADR-0002-ba-lop-danh-muc.md"
+      ],
+      "limits": "The core holds the identity contract and invariants, not catalog tables. Catalog data is owned by one app; other apps keep a projection keyed by item_id."
+    },
+    "documents": {
+      "source": "open-silk",
+      "title": "Business documents: versions, links, activities, lifecycle",
+      "status": "partial",
+      "packages": [
+        "@bizcity/platform"
+      ],
+      "read": [
+        "packages/platform/src/core/documents.ts",
+        "packages/platform/src/core/document-spine.ts"
+      ],
+      "limits": "The core owns document infrastructure; the app owns its document types and business rules."
+    },
+    "web-shell": {
+      "source": "open-silk",
+      "title": "React shell: list screens, menus, setup steps",
+      "status": "partial",
+      "packages": [
+        "@bizcity/web-shell"
+      ],
+      "read": [
+        "docs/adr/ADR-0005-web-shell-react.md"
+      ]
+    },
+    "sync": {
+      "source": "open-silk",
+      "title": "Outbox, changefeeds, data authority between apps",
+      "status": "partial",
+      "packages": [
+        "@bizcity/platform"
+      ],
+      "read": [
+        "packages/platform/src/core/events.ts",
+        "docs/FOUNDATION.md"
+      ],
+      "limits": "Outbox exists; inbox / feed and authority transfer are not implemented yet."
+    },
+    "accounting-standard": {
+      "source": "open-ketoan",
+      "status": "partial",
+      "title": "Six accounting standards every integration must meet (C1–C6), with what the kernel enforces today",
+      "read": [
+        "skills/open-ketoan-standard/SKILL.md",
+        "docs/rules/RULE-LEDGER.md"
+      ],
+      "limits": "C3–C6 enforced; C1 by item with monthly average cost (FIFO on the roadmap); C2 item versioning approved but not yet enforced."
+    },
+    "ledger-intake": {
+      "source": "open-ketoan",
+      "status": "available",
+      "title": "Single posting gate: submit business documents, preflight and dry-run postings",
+      "read": [
+        "docs/contracts/BIZCITY-LEDGER-INTAKE-v1.md",
+        "docs/api/README.md",
+        "skills/validate-accounting-event/SKILL.md"
+      ],
+      "limits": "Apps send docType, reasonCode and catalog codes; they never choose debit / credit accounts or write ledger tables."
+    },
+    "posting-rules": {
+      "source": "open-ketoan",
+      "status": "available",
+      "title": "Accountant-owned posting rules and templates",
+      "read": [
+        "docs/contracts/BIZCITY-POSTING-RULE-v1.md"
+      ]
+    },
+    "business-app-integration": {
+      "source": "open-ketoan",
+      "status": "available",
+      "title": "Which business events become accounting documents, per app type (shop, CRM, purchasing, assets, ERP)",
+      "read": [
+        "skills/build-business-app-with-open-ketoan/SKILL.md"
+      ]
+    },
+    "pos-integration": {
+      "source": "open-ketoan",
+      "status": "available",
+      "title": "POS posting in four steps, with a runnable sample",
+      "read": [
+        "skills/build-pos-with-open-ketoan/SKILL.md",
+        "examples/pos-mini/README.md"
+      ]
+    },
+    "flow-check": {
+      "source": "open-ketoan",
+      "status": "partial",
+      "title": "Lifecycle check: purchase → stock → sale → cost → P&L → period close",
+      "read": [
+        "skills/check-accounting-flow/SKILL.md"
+      ]
+    },
+    "error-explain": {
+      "source": "open-ketoan",
+      "status": "available",
+      "title": "Every rejection has a code, a fix and a legal basis",
+      "read": [
+        "skills/explain-accounting-error/SKILL.md",
+        "docs/contracts/BIZCITY-FINDINGS-v1.md"
+      ]
+    },
+    "accounting-module": {
+      "source": "open-ketoan",
+      "status": "partial",
+      "title": "Scaffold and check a module inside open-ketoan",
+      "read": [
+        "templates/starter-module/README.md",
+        "docs/contracts/BIZCITY-MODULE-v1.md",
+        "packages/cli/README.md"
+      ]
+    },
+    "item-master": {
+      "source": "open-ketoan",
+      "status": "partial",
+      "title": "Item master: immutable item_id, versioned codes, units",
+      "read": [
+        "docs/contracts/BIZCITY-ITEM-MASTER-v1.md",
+        "docs/contracts/BIZCITY-MASTER-DATA-v1.md"
+      ]
+    },
+    "presets": {
+      "source": "open-ketoan",
+      "status": "partial",
+      "title": "Industry presets (e.g. retail trade)",
+      "read": [
+        "presets/README.md",
+        "docs/contracts/BIZCITY-PRESET-v1.md"
+      ]
+    },
+    "mcp": {
+      "source": "open-ketoan",
+      "status": "partial",
+      "title": "MCP tools so AI assistants record documents and read reports",
+      "read": [
+        "docs/contracts/BIZCITY-MCP-v1.md"
+      ]
+    },
+    "fixed-assets": {
+      "source": "open-ketoan",
+      "status": "partial",
+      "title": "Fixed assets and tools: cards, events; depreciation run by the accountant",
+      "read": [
+        "docs/huong-dan/tai-san.md"
+      ]
+    },
+    "manufacturing-costing": {
+      "source": "open-ketoan",
+      "status": "planned",
+      "title": "Production issues, finished-goods receipts, product costing",
+      "read": [
+        "skills/contribute-production-module/SKILL.md"
+      ],
+      "limits": "Gate not open. Do not work around it with stock adjustments."
+    },
+    "crm-app": {
+      "source": "open-cake",
+      "status": "partial",
+      "title": "Open Cake web CRM: inbox, contacts, Contact 360, catalog, channels, dashboard, settings",
+      "read": [
+        "README.md",
+        "docs/architecture/10-ARCHITECTURE.md"
+      ],
+      "limits": "Early stage (W1): contracts and screens exist; the API + Postgres runs for the catalog, other screens still use mock data."
+    },
+    "contact-spine": {
+      "source": "open-cake",
+      "status": "partial",
+      "title": "contact_id as the single axis: every channel, tag, task, order and document belongs to one person",
+      "read": [
+        "docs/architecture/20-DATA-SPINE.md"
+      ]
+    },
+    "touch-ledger": {
+      "source": "open-cake",
+      "status": "partial",
+      "title": "Append-only customer touch log (bizcity_touch@1, draft)",
+      "read": [
+        "docs/contracts/BIZCITY-TOUCH-v1.md"
+      ]
+    },
+    "channel-commands": {
+      "source": "open-cake",
+      "status": "partial",
+      "title": "Outbound channel commands (bizcity_channel_command@1, draft)",
+      "read": [
+        "docs/contracts/BIZCITY-CHANNEL-COMMAND-v1.md"
+      ],
+      "limits": "Channel connectors (Zalo, Facebook…) run in a separate service that is not part of this kit."
+    },
+    "contact-lookup-api": {
+      "source": "open-cake",
+      "status": "planned",
+      "title": "Contact lookup / linking API for sibling apps (bizcity_contact@1)",
+      "read": [
+        "docs/contracts/BIZCITY-CONTACT-v1.md"
+      ],
+      "limits": "Contract drafted, no code yet."
+    }
+  },
+  "outOfScope": {
+    "note": "Not provided by the pinned sources. Build these as modules; each business event is sent by exactly one system.",
+    "domains": [
+      "HRM and payroll",
+      "manufacturing / MRP and product costing (gate not open)",
+      "project management",
+      "non-Vietnamese tax and e-invoice rules",
+      "warehouse robotics / WMS beyond stock documents"
+    ]
+  },
+  "needs": {
+    "sales": [
+      "business-app-integration",
+      "ledger-intake",
+      "contact-spine",
+      "documents",
+      "master-data",
+      "module"
+    ],
+    "purchasing": [
+      "business-app-integration",
+      "ledger-intake",
+      "item-master",
+      "documents",
+      "module"
+    ],
+    "inventory": [
+      "business-app-integration",
+      "item-master",
+      "flow-check",
+      "ledger-intake",
+      "master-data"
+    ],
+    "accounting": [
+      "accounting-standard",
+      "ledger-intake",
+      "posting-rules",
+      "error-explain",
+      "presets",
+      "flow-check"
+    ],
+    "customers": [
+      "crm-app",
+      "contact-spine",
+      "touch-ledger",
+      "contact-lookup-api"
+    ],
+    "pos": [
+      "pos-integration",
+      "ledger-intake",
+      "master-data",
+      "sync"
+    ],
+    "fixed-assets": [
+      "fixed-assets",
+      "business-app-integration"
+    ],
+    "erp-shell": [
+      "web-shell",
+      "authz",
+      "actions-api",
+      "module",
+      "sync"
+    ],
+    "manufacturing": [
+      "manufacturing-costing",
+      "documents",
+      "module"
+    ],
+    "hrm": [
+      "module",
+      "actions-api",
+      "authz",
+      "documents",
+      "web-shell"
+    ]
+  }
+}

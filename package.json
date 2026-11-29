@@ -1,0 +1,17 @@
+{
+  "name": "opensilk-erp-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OpenSilk ERP Kit — sales, purchasing, inventory, accounting and customers on one spine",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "opensilk": "./tools/opensilk.mjs"
+  },
+  "scripts": {
+    "test": "node --test tools/opensilk.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}
