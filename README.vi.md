@@ -2,6 +2,19 @@
 
 [English](README.md) · **Tiếng Việt**
 
+<!-- opensilk:value:start -->
+> **Đừng đốt token AI để xây lại cùng một hạ tầng doanh nghiệp.**
+>
+> Mỗi lần vibe-code một ứng dụng doanh nghiệp, AI lại dựng lại dữ liệu gốc, luồng chứng từ, phân quyền, cấu trúc cơ sở dữ liệu và tích hợp. Nếu phần lớn nền móng đó đã có sẵn thì sao?
+>
+> - Bắt đầu với 90% nền móng chung đã sẵn.
+> - Giảm tới 90% token AI tiêu thụ.
+> - Dồn AI vào nghiệp vụ riêng của bạn.
+> - Làm chủ mã nguồn và dữ liệu.
+>
+> <sub>Các con số 90% là mục tiêu thiết kế, chưa phải kết quả đo. Bằng chứng: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
+<!-- opensilk:value:end -->
+
 ### Làm ERP cùng agent AI. Nhiều app nối trên một trục, không phải một khối khổng lồ do AI sinh ra.
 
 **Hướng tới giảm tới 90% token AI so với để AI viết ERP từ đầu. Code của bạn. Dữ liệu của bạn.**
@@ -69,6 +82,39 @@ Nhu cầu: `sales`, `purchasing`, `inventory`, `accounting`, `customers`, `pos`,
 
 - Kit chuyên: [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit), [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit); app khác: [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit).
 - Kit không thay lời khuyên kế toán, thuế hay pháp lý. Nhờ kế toán rà quy tắc định khoản và báo cáo trước khi dùng thật.
+
+## Câu hỏi thường gặp
+
+### Làm POS bằng Claude Code mà vẫn có kho và kế toán thế nào?
+
+Cài skill của kit và lập kế hoạch với `--need pos,inventory,accounting`. Agent viết màn bán hàng và nối vào sổ cái, danh mục hàng đã ghim thay vì tự chế.
+
+### Vibe coding một ERP có thực tế không?
+
+Có, khi trục chung đã sẵn: một mã hàng, một khách hàng, một sổ cái. Kit đưa trục đó cho agent; agent xây các app nối vào.
+
+### Có tự host cho nhiều công ty được không?
+
+Được: một bản mã, mỗi site một cơ sở dữ liệu, mỗi công ty làm chủ dữ liệu của mình.
+
+<!-- opensilk:ecosystem:start -->
+## Hệ sinh thái OpenSilk
+
+| Repo | Vai trò |
+| --- | --- |
+| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | Danh mục Agent Skills và plugin marketplace cho Claude Code |
+| [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks) | Bằng chứng: benchmark token và chi phí tái lập được |
+| [opensilk-growth](https://github.com/hoanganh8389/opensilk-growth) | Phân phối: tuyên bố giá trị, từ khoá, audit SEO |
+| [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit) | Bắt đầu ở đây: skill + lõi ghim + công cụ `plan/fetch/verify` |
+| **opensilk-erp-kit** (repo này) | ERP: bán hàng, mua hàng, kho, kế toán, khách hàng |
+| [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) | Phần mềm kế toán, hoặc ghi sổ mọi ứng dụng vào sổ cái thật |
+| [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) | CRM: một contact_id xuyên kênh, hộp thư |
+| [open-silk](https://github.com/hoanganh8389/open-silk) | Lõi `@bizcity/*`: dữ liệu gốc, chứng từ, đồng bộ |
+| [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Lõi kế toán (Việt Nam, sổ kép) |
+| [open-cake](https://github.com/hoanganh8389/open-cake) | Khung khách hàng (CRM web) |
+
+_Bớt xây hạ tầng. Xây thêm nghiệp vụ. Làm chủ mã nguồn. Làm chủ dữ liệu._
+<!-- opensilk:ecosystem:end -->
 
 ## Giấy phép
 

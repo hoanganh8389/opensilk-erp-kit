@@ -2,6 +2,19 @@
 
 **English** · [Tiếng Việt](README.vi.md)
 
+<!-- opensilk:value:start -->
+> **Stop wasting AI tokens rebuilding the same business infrastructure.**
+>
+> Every time we vibe-code a business application, AI tends to rebuild master data, document workflows, permissions, database structures and integrations. What if most of that foundation was already available?
+>
+> - Start with 90% of the common foundation ready.
+> - Reduce AI token consumption by up to 90%.
+> - Focus AI on your unique business logic.
+> - Own your code and your data.
+>
+> <sub>The 90% figures are design targets, not measured results. Actual results depend on scope and implementation. Proof: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
+<!-- opensilk:value:end -->
+
 ### Build an ERP with your AI agent. Connected apps on one spine, not one giant generated monolith.
 
 **Aim to use up to 90% fewer AI tokens than generating an ERP from scratch. Own your code. Own your data.**
@@ -70,6 +83,39 @@ Needs: `sales`, `purchasing`, `inventory`, `accounting`, `customers`, `pos`, `fi
 - Source documentation is partly in Vietnamese; agents read it fine and answer in your language. English source docs are on the roadmap.
 - Focused kits: [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit), [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit); any other app: [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit).
 - This kit does not give accounting, tax or legal advice. Have an accountant review posting rules and reports before production use.
+
+## FAQ
+
+### How do I build a POS system with Claude Code that also runs stock and accounting?
+
+Install this kit's skill and plan with `--need pos,inventory,accounting`. To build a POS system with Claude Code on OpenSilk, the agent writes the POS screens and connects them to the pinned ledger and item master instead of inventing them.
+
+### Is vibe coding business applications like an ERP realistic?
+
+Vibe coding business applications works when the shared spine already exists: one item identity, one customer, one ledger. The kit gives the agent that spine; it builds the connected apps.
+
+### Can I run self-hosted AI-generated business apps for several companies?
+
+Yes. Self-hosted AI-generated business apps on this stack use one codebase and one database per site, so each company owns its data.
+
+<!-- opensilk:ecosystem:start -->
+## OpenSilk ecosystem
+
+| Repo | Role |
+| --- | --- |
+| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | Agent Skills catalog and Claude Code plugin marketplace |
+| [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks) | Proof: reproducible token and cost benchmarks |
+| [opensilk-growth](https://github.com/hoanganh8389/opensilk-growth) | Distribution: value statement, keywords, SEO audit |
+| [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit) | Start here: skills + pinned core + `plan/fetch/verify` tool |
+| **opensilk-erp-kit** (this repo) | ERP: sales, purchasing, inventory, accounting, customers |
+| [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) | Accounting software, or post any app to a real ledger |
+| [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) | CRM: one contact_id across channels, inbox |
+| [open-silk](https://github.com/hoanganh8389/open-silk) | Core runtime `@bizcity/*`: master data, documents, sync |
+| [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Accounting engine (Vietnam, double-entry ledger) |
+| [open-cake](https://github.com/hoanganh8389/open-cake) | Customer framework (web CRM) |
+
+_Build less infrastructure. Build more business. Own your code. Own your data._
+<!-- opensilk:ecosystem:end -->
 
 ## License
 
