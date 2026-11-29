@@ -124,6 +124,9 @@ function fetchSource(id, s, project) {
   if (existsSync(join(dest, '.git'))) return { id, skipped: 'already present' };
   mkdirSync(dest, { recursive: true });
   git(['init', '-q'], dest);
+  // Byte-exact, read-only copy: no CRLF conversion; allow paths over 260 chars on Windows.
+  git(['config', 'core.autocrlf', 'false'], dest);
+  git(['config', 'core.longpaths', 'true'], dest);
   git(['remote', 'add', 'origin', s.repo], dest);
   git(['fetch', '-q', '--depth', '1', 'origin', s.commit], dest);
   git(['checkout', '-q', '--detach', 'FETCH_HEAD'], dest);

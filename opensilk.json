@@ -41,8 +41,8 @@
     "open-ketoan": {
       "role": "app",
       "repo": "https://github.com/hoanganh8389/open-ketoan.git",
-      "ref": "main",
-      "commit": "25149f98c6ee3949c1d8b9a20c5d0e9480d6be4d",
+      "ref": "v0.1.0",
+      "commit": "062a80d89a0546d9e066a5684a0b1f17de637be4",
       "license": "GPL-2.0-or-later",
       "readFirst": [
         "AGENTS.md",
