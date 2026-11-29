@@ -56,7 +56,7 @@
     "open-cake": {
       "role": "app",
       "repo": "https://github.com/hoanganh8389/open-cake.git",
-      "ref": "main",
+      "ref": "v0.1.0",
       "commit": "627d8cdf21090744d62db4231b5fd72237082aad",
       "license": "GPL-2.0-or-later",
       "readFirst": [
