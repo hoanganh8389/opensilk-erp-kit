@@ -12,7 +12,7 @@ A coding agent asked for a business app regenerates customers, items, documents,
 4. `deps` prints exact package URLs, so no guessing or retries.
 5. `verify` checks commits, local edits, dependencies and Node version.
 
-These are the mechanisms behind the "up to 90% fewer tokens" target. It is a target, not a measured result; see [BENCHMARKS.md](../BENCHMARKS.md).
+These are the mechanisms behind the "90% of the work already done" target. It is a target, not a measured result; see [BENCHMARKS.md](../BENCHMARKS.md).
 
 ## The registry: `opensilk.json`
 
