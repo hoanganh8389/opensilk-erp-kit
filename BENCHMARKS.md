@@ -1,6 +1,6 @@
 # Benchmarks
 
-**No measured results yet.** "Up to 90% fewer tokens" is a design target for this kit, not a measured result.
+**No measured results yet.** "90% of the work already done" is a design target for this kit, not a measured result. Runs will measure time, tokens and acceptance tests.
 
 Benchmarks run in [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks): the same requirement, model and acceptance checks, built once from an empty project and once with this kit. A reduction is published only after at least 5 passing runs per arm, as a median.
 

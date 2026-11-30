@@ -7,21 +7,20 @@
 >
 > Mỗi lần vibe-code một ứng dụng doanh nghiệp, AI lại dựng lại dữ liệu gốc, luồng chứng từ, phân quyền, cấu trúc cơ sở dữ liệu và tích hợp. Nếu phần lớn nền móng đó đã có sẵn thì sao?
 >
-> - Bắt đầu với 90% nền móng chung đã sẵn.
-> - Giảm tới 90% token AI tiêu thụ.
+> - Viết phần mềm doanh nghiệp với 90% công việc đã hoàn tất, chỉ cần bổ sung thêm tài liệu nghiệp vụ.
 > - Dồn AI vào nghiệp vụ riêng của bạn.
 > - Làm chủ mã nguồn và dữ liệu.
 >
-> <sub>Các con số 90% là mục tiêu thiết kế, chưa phải kết quả đo. Bằng chứng: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
+> <sub>Con số 90% là mục tiêu thiết kế, chưa phải kết quả đo. Bằng chứng: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
 <!-- opensilk:value:end -->
 
 ### Làm ERP cùng agent AI. Nhiều app nối trên một trục, không phải một khối khổng lồ do AI sinh ra.
 
-**Hướng tới giảm tới 90% token AI so với để AI viết ERP từ đầu. Code của bạn. Dữ liệu của bạn.**
+**Viết phần mềm doanh nghiệp với 90% công việc đã hoàn tất, chỉ cần bổ sung thêm tài liệu nghiệp vụ.** Code của bạn. Dữ liệu của bạn.
 
 ERP hỏng khi mỗi phân hệ tự nghĩ ra khách hàng, mặt hàng và chứng từ của riêng nó. OpenSilk ERP Kit đưa cho Claude Code, Cursor, Codex, Gemini CLI và các agent khác một bộ app đã ghim, dùng chung một trục: định danh bất biến, chứng từ, một sổ cái. Agent nối chúng lại và viết phần riêng của doanh nghiệp bạn.
 
-> **Mục tiêu thiết kế, chưa phải số đo.** "Tới 90%" là mục tiêu cho quy trình tương đương khi nền, sổ cái và trục khách hàng được dùng lại. Chúng tôi sẽ công bố benchmark có thể chạy lại.
+> **Mục tiêu thiết kế, chưa phải số đo.** "90% công việc đã hoàn tất" là mục tiêu cho quy trình tương đương khi nền, sổ cái và trục khách hàng được dùng lại. Chúng tôi sẽ công bố benchmark có thể chạy lại.
 
 ## Hình dạng một ERP trên OpenSilk
 
