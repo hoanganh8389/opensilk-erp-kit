@@ -119,3 +119,21 @@ _Bớt xây hạ tầng. Xây thêm nghiệp vụ. Làm chủ mã nguồn. Làm 
 ## Giấy phép
 
 Kit này (tài liệu, skill, công cụ) dùng [MIT](LICENSE). Các nguồn đã ghim (open-silk, open-ketoan, open-cake) dùng GPL-2.0-or-later; app nào đóng gói hoặc liên kết chúng phải tuân theo GPL. Xem LICENSE của từng nguồn ở đúng commit ghim.
+
+<!-- opensilk:footer:start -->
+---
+
+## [Clone Everything](https://github.com/hoanganh8389/clone-everything)
+
+**Viết phần mềm với 90% công việc đã hoàn thành.**
+
+Một tài liệu nghiệp vụ. Một ứng dụng. 10 phút.
+
+Không cần xây dựng mọi thứ từ đầu. Chỉ cần tập trung vào nghiệp vụ đặc thù của bạn.
+
+Phát triển nhanh. Tin cậy. Kết nối xuyên suốt.
+
+**[Powered by OpenSilk](https://github.com/hoanganh8389/open-silk).**
+
+<sub>Con số 90% là mục tiêu thiết kế, chưa phải kết quả đo.</sub>
+<!-- opensilk:footer:end -->
