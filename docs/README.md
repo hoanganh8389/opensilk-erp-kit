@@ -36,3 +36,23 @@ Anything not in this file is unverified, and the skill tells the agent not to in
 - [examples/](../examples) — requests and commands.
 - [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) — all OpenSilk skills, Claude Code plugin marketplace.
 - [opensilk-growth llms.txt](https://github.com/hoanganh8389/opensilk-growth/blob/main/llms.txt) — the ecosystem map for AI search.
+
+<!-- opensilk:footer:start -->
+---
+
+## [Clone Everything](https://github.com/hoanganh8389/clone-everything)
+
+**Build business software with 90% of the work already done.**
+
+One Business Document. One App. 10 Minutes.
+
+- 90% of the foundation is ready.
+- Focus on your unique business logic.
+- Build with trust.
+- Connect applications by design.
+- Own your code. Own your data.
+
+**[Powered by OpenSilk](https://github.com/hoanganh8389/open-silk).**
+
+<sub>The 90% figure is a design target, not a measured result.</sub>
+<!-- opensilk:footer:end -->
