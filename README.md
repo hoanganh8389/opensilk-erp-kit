@@ -110,6 +110,7 @@ Yes. Self-hosted AI-generated business apps on this stack use one codebase and o
 | **opensilk-erp-kit** (this repo) | ERP: sales, purchasing, inventory, accounting, customers |
 | [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) | Accounting software, or post any app to a real ledger |
 | [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) | CRM: one contact_id across channels, inbox |
+| [clone-everything](https://github.com/hoanganh8389/clone-everything) | One business document → one app (10-minute target) |
 | [open-silk](https://github.com/hoanganh8389/open-silk) | Core runtime `@bizcity/*`: master data, documents, sync |
 | [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Accounting engine (Vietnam, double-entry ledger) |
 | [open-cake](https://github.com/hoanganh8389/open-cake) | Customer framework (web CRM) |
