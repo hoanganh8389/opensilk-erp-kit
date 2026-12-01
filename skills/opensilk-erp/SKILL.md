@@ -15,10 +15,13 @@ An OpenSilk ERP is several apps on one core, joined by identities, events and do
 | --- | --- | --- |
 | ledger, posting rules, items, units, branches, warehouses | open-ketoan | a projection keyed by `item_id` / codes |
 | customers and their touches | open-cake | a `contact_ref` |
+| till sales, payments, returns, store stock moves | open-kiot (planned, P0: no code yet); until then your POS module | the `sale` / `sale_return` document it sends to open-ketoan |
 | document infrastructure, identities, permissions, actions | open-silk | — (use it, do not copy it) |
 | your industry logic | your modules | — |
 
 Every business event has exactly one sender. If two modules could send the same document, pick one and write it down.
+
+**open-kiot** (https://github.com/hoanganh8389/open-kiot) is the planned retail POS for store chains, built on open-silk to work with open-ketoan and open-cake. It is at P0: research and proposed ADRs, no code yet, and it is not pinned in `opensilk.json`. Do not install it or call its APIs; say it is planned. Its proposed rules can guide a POS you build now, quoted as proposals: the till keeps selling when accounting is offline (sale, payment, stock move and outbox in one transaction, the document goes to open-ketoan after commit), one idempotency key per cashier action, a stable `docKey@version`, money never in floats. Read `docs/research/02-retail-business-canon.md` and `docs/adr/` there.
 
 ## 1. Understand the need (no writes)
 
