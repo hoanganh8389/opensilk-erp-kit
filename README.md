@@ -7,7 +7,7 @@
 >
 > Every time we vibe-code a business application, AI tends to rebuild master data, document workflows, permissions, database structures and integrations. What if most of that foundation was already available?
 >
-> - Build business software with 90% of the work already done. Just add your business document.
+> - Start with 90% done. Just add your business document.
 > - Focus AI on your unique business logic.
 > - Own your code and your data.
 >
@@ -16,11 +16,11 @@
 
 ### Build an ERP with your AI agent. Connected apps on one spine, not one giant generated monolith.
 
-**Build business software with 90% of the work already done. Just add your business document.** Own your code. Own your data.
+**Start with 90% done. Just add your business document.** Own your code. Own your data.
 
 ERPs fail when every module invents its own customers, items and documents. OpenSilk ERP Kit gives Claude Code, Cursor, Codex, Gemini CLI and other coding agents a pinned set of apps that already share one spine: immutable identities, business documents, one ledger. The agent connects them and builds what is unique to your business.
 
-> **Design target, not a measured result.** "90% of the work already done" is the goal for comparable workflows where the foundation, ledger and customer spine are reused. We will publish reproducible benchmarks; until then, treat it as a target.
+> **Design target, not a measured result.** "Start with 90% done" is the goal for comparable workflows where the foundation, ledger and customer spine are reused. We will publish reproducible benchmarks; until then, treat it as a target.
 
 ## The shape of an OpenSilk ERP
 
@@ -126,7 +126,7 @@ This kit (docs, skills, tools) is [MIT](LICENSE). The pinned sources (open-silk,
 
 ## [Clone Everything](https://github.com/hoanganh8389/clone-everything)
 
-**Build business software with 90% of the work already done.**
+**Start with 90% done.**
 
 One Business Document. One App. 10 Minutes.
 
