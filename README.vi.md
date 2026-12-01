@@ -7,7 +7,7 @@
 >
 > Mỗi lần vibe-code một ứng dụng doanh nghiệp, AI lại dựng lại dữ liệu gốc, luồng chứng từ, phân quyền, cấu trúc cơ sở dữ liệu và tích hợp. Nếu phần lớn nền móng đó đã có sẵn thì sao?
 >
-> - Viết phần mềm doanh nghiệp với 90% công việc đã hoàn tất, chỉ cần bổ sung thêm tài liệu nghiệp vụ.
+> - Bắt đầu với 90% đã hoàn tất, chỉ cần bổ sung thêm tài liệu nghiệp vụ.
 > - Dồn AI vào nghiệp vụ riêng của bạn.
 > - Làm chủ mã nguồn và dữ liệu.
 >
@@ -16,11 +16,11 @@
 
 ### Làm ERP cùng agent AI. Nhiều app nối trên một trục, không phải một khối khổng lồ do AI sinh ra.
 
-**Viết phần mềm doanh nghiệp với 90% công việc đã hoàn tất, chỉ cần bổ sung thêm tài liệu nghiệp vụ.** Code của bạn. Dữ liệu của bạn.
+**Bắt đầu với 90% đã hoàn tất, chỉ cần bổ sung thêm tài liệu nghiệp vụ.** Code của bạn. Dữ liệu của bạn.
 
 ERP hỏng khi mỗi phân hệ tự nghĩ ra khách hàng, mặt hàng và chứng từ của riêng nó. OpenSilk ERP Kit đưa cho Claude Code, Cursor, Codex, Gemini CLI và các agent khác một bộ app đã ghim, dùng chung một trục: định danh bất biến, chứng từ, một sổ cái. Agent nối chúng lại và viết phần riêng của doanh nghiệp bạn.
 
-> **Mục tiêu thiết kế, chưa phải số đo.** "90% công việc đã hoàn tất" là mục tiêu cho quy trình tương đương khi nền, sổ cái và trục khách hàng được dùng lại. Chúng tôi sẽ công bố benchmark có thể chạy lại.
+> **Mục tiêu thiết kế, chưa phải số đo.** "Bắt đầu với 90% đã hoàn tất" là mục tiêu cho quy trình tương đương khi nền, sổ cái và trục khách hàng được dùng lại. Chúng tôi sẽ công bố benchmark có thể chạy lại.
 
 ## Hình dạng một ERP trên OpenSilk
 
@@ -125,7 +125,7 @@ Kit này (tài liệu, skill, công cụ) dùng [MIT](LICENSE). Các nguồn đ�
 
 ## [Clone Everything](https://github.com/hoanganh8389/clone-everything)
 
-**Viết phần mềm với 90% công việc đã hoàn thành.**
+**Bắt đầu với 90% đã hoàn tất.**
 
 Một tài liệu nghiệp vụ. Một ứng dụng. 10 phút.
 
