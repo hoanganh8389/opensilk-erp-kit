@@ -12,7 +12,7 @@ A coding agent asked for a business app regenerates customers, items, documents,
 4. `deps` prints exact package URLs, so no guessing or retries.
 5. `verify` checks commits, local edits, dependencies and Node version.
 
-These are the mechanisms behind the "90% of the work already done" target. It is a target, not a measured result; see [BENCHMARKS.md](../BENCHMARKS.md).
+These are the mechanisms behind the "Start with 90% done" target. It is a target, not a measured result; see [BENCHMARKS.md](../BENCHMARKS.md).
 
 ## The registry: `opensilk.json`
 
@@ -42,7 +42,7 @@ Anything not in this file is unverified, and the skill tells the agent not to in
 
 ## [Clone Everything](https://github.com/hoanganh8389/clone-everything)
 
-**Build business software with 90% of the work already done.**
+**Start with 90% done.**
 
 One Business Document. One App. 10 Minutes.
 
