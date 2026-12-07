@@ -14,88 +14,43 @@
 > <sub>The 90% figure is a design target, not a measured result. Actual results depend on scope and implementation. Proof: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
 <!-- opensilk:value:end -->
 
-### Build an ERP with your AI agent. Connected apps on one spine, not one giant generated monolith.
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 1: opening that talks to developers, no aside next to the slogan -->
+### Build ERP with AI. Connected apps on one spine, not one giant generated monolith.
 
 **Start with 90% done. Just add your business document.** Own your code. Own your data.
 
-ERPs fail when every module invents its own customers, items and documents. OpenSilk ERP Kit gives Claude Code, Cursor, Codex, Gemini CLI and other coding agents a pinned set of apps that already share one spine: immutable identities, business documents, one ledger. The agent connects them and builds what is unique to your business.
+ERPs fail when every module invents its own customers, items and documents. OpenSilk ERP Kit gives Claude Code, Cursor, Codex, Gemini CLI and other coding agents a pinned set of apps that already share one spine: immutable identities, business documents, one ledger. The agent connects them and builds what is unique to your business. You stay in control of every app and its data, you save the time and tokens of rebuilding sales, stock and accounting plumbing, and you package a multi-tenant ERP starter kit you own.
 
-> **Design target, not a measured result.** "Start with 90% done" is the goal for comparable workflows where the foundation, ledger and customer spine are reused. We will publish reproducible benchmarks; until then, treat it as a target.
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 2: the pain + Dual Trust two-axis table, real status -->
+## The pain, and why Dual Trust
 
-## The shape of an OpenSilk ERP
+AI can build a sales app very fast. But an app that runs is not necessarily correct about stock, debt, cost of goods and profit. An ERP multiplies that risk: sales, purchasing, stock and accounting each keep their own copy of the item and the customer, and the numbers drift apart.
 
-| Data | Owner (pinned) | Others keep |
-| --- | --- | --- |
-| Identities, documents, permissions, actions, shell | [open-silk](https://github.com/hoanganh8389/open-silk) `v0.7.0` (core) | use it, never copy it |
-| Ledger, posting rules, items, units, branches, warehouses | [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | a projection keyed by `item_id` / codes |
-| Customers and every touch with them | [open-cake](https://github.com/hoanganh8389/open-cake) | a `contact_ref` |
-| Your industry logic | your modules | — |
+OpenSilk answers with two standards you can read and run, not a promise:
 
-Apps talk through identities, events and documents, never by reading each other's database. Every business event has exactly one sender.
-
-## Status, honestly
-
-| Area | Status |
+| Technical Trust — OpenSilk Core | Business Trust — Business Specs + Open-Kế Toán |
 | --- | --- |
-| Accounting posting gate, posting rules, error library, POS / shop / purchasing guides | available |
-| Lifecycle checks, item master, fixed assets, presets, modules, documents, sync (outbox) | partial |
-| CRM app (open-cake) | partial — early stage, several screens on mock data |
-| Contact lookup API between apps, manufacturing costing, scoped cache | planned |
-| HRM, payroll, MRP, project management | not included — your agent builds them as modules |
+| Security | Business standards |
+| Data integrity | Correct stock figures |
+| Permissions | Correct revenue and expenses |
+| Transaction safety | Document traceability |
+| Upgradability | Ledger reconciliation |
+| System recovery | Accounting controls |
+| SelfCheck & SelfFix | Basis for tax reports |
 
-Exact status, limits and the files to read: [`opensilk.json`](opensilk.json).
+Real status: trust is evidence, not a badge. The live status of every core check is on the [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md) (provisional, no certification). The accounting side, [open-ketoan](https://github.com/hoanganh8389/open-ketoan), still has trust status `unverified` in its `docs/geo.json`, so an app built with this kit is "built on" these foundations; it cannot claim Dual Trust yet.
 
-> **Jurisdiction.** The accounting kernel ships **Vietnamese** rule packs. Other countries' charts of accounts, tax and e-invoice rules do not exist yet; the agent will say so rather than invent them.
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 3: measured numbers with date + source, time table by link, target label once -->
+## Numbers
 
-## Quick start
+Measured:
 
-Requires Node ≥ 22.12 and git.
+- **97 / 100** on the open-silk core trust check, 26 of 27 checks pass (provisional, not a certificate). Source: [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md), 2026-12-07.
+- **256** automated test files in open-silk (2026-12-07).
+- **9 / 9** tests pass for this kit's `tools/opensilk.mjs` (`npm test`, 2026-12-08).
+- Token and time comparisons: **no benchmark runs published yet**. Method and tasks: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).
 
-```bash
-git clone https://github.com/hoanganh8389/opensilk-erp-kit.git
-cd opensilk-erp-kit
-node tools/opensilk.mjs install-skill --project ../my-erp
-node tools/opensilk.mjs plan --project ../my-erp --need sales,purchasing,inventory,accounting,customers
-```
-
-Then ask your agent in `my-erp`:
-
-```text
-Use the opensilk-erp skill. We distribute building materials from one warehouse
-to contractors. Plan which app owns which data and which module sends which
-document; deliver purchase -> stock -> sale -> cost -> P&L end to end first.
-Ask before installing or changing anything, and verify with the kernel's checks.
-```
-
-| Command | Does |
-| --- | --- |
-| `plan --need a,b` | read-only: reuse vs not-yet-available vs custom work vs blockers |
-| `fetch [--dry-run]` | vendor each pinned source read-only into `.opensilk/<id>` |
-| `deps --need a,b` | pinned `@bizcity/*` release URLs for `package.json` |
-| `verify` | pinned commits, no local edits, registry paths, pinned deps, Node version |
-| `install-skill` | copy the skill into `.claude/skills/` and `.agents/skills/` |
-
-Needs: `sales`, `purchasing`, `inventory`, `accounting`, `customers`, `pos`, `fixed-assets`, `erp-shell`, `manufacturing`, `hrm`.
-
-## Notes
-
-- Source documentation is partly in Vietnamese; agents read it fine and answer in your language. English source docs are on the roadmap.
-- Focused kits: [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit), [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit); any other app: [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit).
-- This kit does not give accounting, tax or legal advice. Have an accountant review posting rules and reports before production use.
-
-## FAQ
-
-### How do I build a POS system with Claude Code that also runs stock and accounting?
-
-Install this kit's skill and plan with `--need pos,inventory,accounting`. To build a POS system with Claude Code on OpenSilk, the agent writes the POS screens and connects them to the pinned ledger and item master instead of inventing them.
-
-### Is vibe coding business applications like an ERP realistic?
-
-Vibe coding business applications works when the shared spine already exists: one item identity, one customer, one ledger. The kit gives the agent that spine; it builds the connected apps.
-
-### Can I run self-hosted AI-generated business apps for several companies?
-
-Yes. Self-hosted AI-generated business apps on this stack use one codebase and one database per site, so each company owns its data.
+Time to a first working version of the main workflow (accounting, inventory, pawn shop, fashion store, CRM, an Excel file, a business document), from scratch versus on OpenSilk with and without a skill: see the [full table](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#numbers-we-may-say-and-how). Those times, and "90% done", are design targets, not measured results.
 
 <!-- opensilk:scoreboard:start -->
 ## Vision and scoreboard for AI-built business applications
@@ -121,6 +76,64 @@ Yes. Self-hosted AI-generated business apps on this stack use one codebase and o
 <sub>These are R&D targets, not measured results; baselines are being measured. Live status, evidence and all 59 metrics: [OpenSilk Agent Adoption Scoreboard](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.md) · strategy: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
 <!-- opensilk:scoreboard:end -->
 
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 4: quick start, commands verified in tools/opensilk.mjs -->
+## Quick start
+
+You need Node ≥ 22.12 and git.
+
+```bash
+git clone https://github.com/hoanganh8389/opensilk-erp-kit.git && cd opensilk-erp-kit
+node tools/opensilk.mjs install-skill --project ../my-erp
+node tools/opensilk.mjs plan --project ../my-erp --need sales,purchasing,inventory,accounting,customers
+```
+
+Then ask your agent in `my-erp`. Try this prompt:
+
+```text
+Use the opensilk-erp skill. We distribute building materials from one warehouse
+to contractors. Plan which app owns which data and which module sends which
+document; deliver purchase -> stock -> sale -> cost -> P&L end to end first.
+Ask before installing or changing anything, and verify with the kernel's checks.
+```
+
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 5: pillars with real status from opensilk.json -->
+## What is already in place
+
+| Data | Owner (pinned) | Others keep |
+| --- | --- | --- |
+| Identities, documents, permissions, actions, shell | [open-silk](https://github.com/hoanganh8389/open-silk) `v0.7.0` (core) | use it, never copy it |
+| Ledger, posting rules, items, units, branches, warehouses | [open-ketoan](https://github.com/hoanganh8389/open-ketoan) `v0.1.0` | a projection keyed by `item_id` / codes |
+| Customers and every touch with them | [open-cake](https://github.com/hoanganh8389/open-cake) `v0.1.0` | a `contact_ref` |
+| Your industry logic | your modules | — |
+
+Apps talk through identities, events and documents, never by reading each other's database. Every business event has exactly one sender.
+
+| Area | Status |
+| --- | --- |
+| Actions / REST / list queries; accounting posting gate, posting rules, error library, POS / shop / purchasing guides | available |
+| Lifecycle checks, item master, fixed assets, presets, modules, documents, sync (outbox), permissions, React shell | partial |
+| CRM app (open-cake) | partial — early stage, several screens on mock data |
+| Contact lookup API between apps, manufacturing costing, scoped cache | planned |
+| HRM, payroll, MRP, project management | not included — your agent builds them as modules |
+| Kit helper `tools/opensilk.mjs` and skill [`opensilk-erp`](skills/opensilk-erp/SKILL.md) | shipped |
+
+Exact status, limits and the files to read: [`opensilk.json`](opensilk.json).
+
+> **Jurisdiction.** The accounting kernel ships **Vietnamese** rule packs. Other countries' charts of accounts, tax and e-invoice rules do not exist yet; the agent will say so rather than invent them.
+
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 6: skills with "use it when" + sample -->
+## Skills, and when to use them
+
+| Skill | Use it when… | Try |
+| --- | --- | --- |
+| [`opensilk-erp`](skills/opensilk-erp/SKILL.md) (this kit) | you want sales, purchasing, inventory, accounting and customers together | `node tools/opensilk.mjs install-skill --project ../my-erp`, then the prompt above |
+| [Clone Everything](https://github.com/hoanganh8389/clone-everything) | you have a one-page business document and want a simple app from it | `npx skills add hoanganh8389/clone-everything` |
+| [Excel to Anything](https://github.com/hoanganh8389/excel-to-anything) | your process lives in an Excel workbook | `npx skills add hoanganh8389/excel-to-anything` |
+| [Screenshot to Anything](https://github.com/hoanganh8389/screenshot-to-anything) | all you have is screenshots of the software you use today | `npx skills add hoanganh8389/screenshot-to-anything` |
+| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | you want every OpenSilk skill in one install, or the Claude Code plugin marketplace | `npx skills add hoanganh8389/opensilk-skills --skill opensilk-start` |
+
+Sample prompt once a skill is installed: *"Turn our order form in ./orders.xlsx into an app with the excel-to-anything skill. Read the workbook only."*
+
 <!-- opensilk:ecosystem:start -->
 ## OpenSilk ecosystem
 
@@ -143,6 +156,40 @@ Yes. Self-hosted AI-generated business apps on this stack use one codebase and o
 
 _Build less infrastructure. Build more business. Own your code. Own your data._
 <!-- opensilk:ecosystem:end -->
+
+## Reference
+
+### Commands
+
+| Command | Does |
+| --- | --- |
+| `plan --need a,b` | read-only: reuse vs not-yet-available vs custom work vs blockers |
+| `fetch [--dry-run]` | vendor each pinned source read-only into `.opensilk/<id>` |
+| `deps --need a,b` | pinned `@bizcity/*` release URLs for `package.json` |
+| `verify` | pinned commits, no local edits, registry paths, pinned deps, Node version |
+| `install-skill` | copy the skill into `.claude/skills/` and `.agents/skills/` |
+
+Needs: `sales`, `purchasing`, `inventory`, `accounting`, `customers`, `pos`, `fixed-assets`, `erp-shell`, `manufacturing`, `hrm`.
+
+### Notes
+
+- Source documentation is partly in Vietnamese; agents read it fine and answer in your language. English source docs are on the roadmap.
+- Focused kits: [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit), [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit); any other app: [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit).
+- This kit does not give accounting, tax or legal advice. Have an accountant review posting rules and reports before production use.
+
+### FAQ
+
+#### How do I build a POS system with Claude Code that also runs stock and accounting?
+
+Install this kit's skill and plan with `--need pos,inventory,accounting`. To build a POS system with Claude Code on OpenSilk, the agent writes the POS screens and connects them to the pinned ledger and item master instead of inventing them.
+
+#### Is vibe coding business applications like an ERP realistic?
+
+Vibe coding business applications works when the shared spine already exists: one item identity, one customer, one ledger. The kit gives the agent that spine; it builds the connected apps.
+
+#### Can I run self-hosted AI-generated business apps for several companies?
+
+Yes. Self-hosted AI-generated business apps on this stack use one codebase and one database per site, so each company owns its data.
 
 ## License
 
