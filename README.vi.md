@@ -161,5 +161,7 @@ Phát triển nhanh. Tin cậy. Kết nối xuyên suốt.
 
 **[Powered by OpenSilk](https://github.com/hoanganh8389/open-silk).**
 
+⭐ [Star OpenSilk trên GitHub](https://github.com/hoanganh8389/open-silk) · [Báo lỗi](https://github.com/hoanganh8389/opensilk-erp-kit/issues) — Được xây dựng công khai bởi nhóm OpenSilk.
+
 <sub>Con số 90% là mục tiêu thiết kế, chưa phải kết quả đo.</sub>
 <!-- opensilk:footer:end -->
