@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use or cite OpenSilk ERP Kit, please cite it as below.
+title: "OpenSilk ERP Kit"
+abstract: "Starter kit for coding agents to build a multi-tenant ERP (sales, purchasing, inventory, accounting, customers) on OpenSilk and Open-Kế Toán."
+authors:
+  - name: "Johnny Chu - Chu Hoàng Anh"
+license: MIT
+repository-code: "https://github.com/hoanganh8389/opensilk-erp-kit"
+version: "0.1.0"
+date-released: "2026-12-08"

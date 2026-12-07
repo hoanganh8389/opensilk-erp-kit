@@ -1,0 +1,42 @@
+{
+  "$schema": "https://github.com/hoanganh8389/opensilk-growth/blob/main/schema/geo-manifest.schema.json",
+  "schema": "opensilk_geo@1",
+  "entity_id": "opensilk-erp-kit",
+  "derived_from": null,
+  "kind": "kit",
+  "name": "OpenSilk ERP Kit",
+  "summary": {
+    "en": "Starter kit for coding agents to build a multi-tenant ERP (sales, purchasing, inventory, accounting, customers) on OpenSilk and Open-Kế Toán.",
+    "vi": "Bộ khởi tạo cho coding agent xây ERP nhiều đơn vị (bán hàng, mua hàng, kho, kế toán, khách hàng) trên OpenSilk và Open-Kế Toán."
+  },
+  "domain": "erp",
+  "intents": [
+    "build-erp-with-ai",
+    "multi-tenant-erp",
+    "agent-skills"
+  ],
+  "foundations": [
+    {
+      "entity_id": "opensilk",
+      "version": null
+    }
+  ],
+  "trust": {
+    "standard": null,
+    "status": "unverified",
+    "evidence_ref": null,
+    "scope": []
+  },
+  "visibility": "public",
+  "keywords": [
+    "multi-tenant ERP starter kit",
+    "build ERP with AI"
+  ],
+  "author": "Johnny Chu - Chu Hoàng Anh",
+  "support": {
+    "repository": "hoanganh8389/open-silk",
+    "surfaces": [
+      "readme"
+    ]
+  }
+}
