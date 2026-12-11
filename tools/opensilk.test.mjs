@@ -1,7 +1,7 @@
 // Registry-driven tests: the same file runs unchanged in every opensilk-*-kit repo.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { loadRegistry, plan, deps, peerDeps, verify, fetchSources, installSkill, nodeSatisfies, starter, indexStatus, verCmp, pinnedCoreRelease } from './opensilk.mjs';
@@ -93,6 +93,7 @@ function starterProject(releases) {
   mkdirSync(join(vend, '.git'), { recursive: true });
   mkdirSync(join(vend, s.starter, 'docs'), { recursive: true });
   writeFileSync(join(vend, s.starter, 'AGENTS.md'), '# AGENTS.md — <tên app>\n');
+  writeFileSync(join(vend, s.starter, 'README.md'), '# Business App Starter — bộ mẫu\n'); // describes the template, not the app
   writeFileSync(join(vend, s.starter, 'docs', 'CAPABILITY-MAP.md'), '# map\n\n| Năng lực | x |\n|---|---|\n| <vd: example> | x |\n');
   mkdirSync(join(vend, s.library), { recursive: true });
   writeFileSync(join(vend, s.library, 'index.json'), JSON.stringify({ repos: { 'open-silk': { releases: releases.map((release) => ({ release })) } } }));
@@ -118,6 +119,7 @@ test('starter: copies the docs, pre-fills the capability map, then never overwri
   const out = starter(reg, { project, need: [firstNeed] });
   assert.equal(out.ok, true);
   assert.deepEqual(out.written, ['AGENTS.md', 'docs/CAPABILITY-MAP.md']);
+  assert.ok(!existsSync(join(project, 'README.md')), 'the template README is not the app README (pilot finding 3)');
   const map = readFileSync(join(project, 'docs', 'CAPABILITY-MAP.md'), 'utf8');
   assert.ok(!map.includes('| <vd:'), 'example row replaced');
   assert.ok(out.capabilityMap.rows > 0 && map.includes('chưa quyết — ứng viên REUSE'), 'plan rows written as undecided candidates');

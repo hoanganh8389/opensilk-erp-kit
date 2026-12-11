@@ -269,6 +269,9 @@ export function capabilityRows(p, release, index) {
   return rows;
 }
 
+/** Template files that describe the starter itself, not the app — never copied (pilot opensilk-pilot-dieu-chuyen, finding 3). */
+const STARTER_OWN = new Set(['README.md']);
+
 /** Copy the Business App Starter into the project. Existing files are kept untouched, so re-running is safe. */
 export function starter(reg, { project, need = [], dryRun }) {
   const src = starterSource(reg);
@@ -283,7 +286,7 @@ export function starter(reg, { project, need = [], dryRun }) {
   const rows = need.length ? capabilityRows(plan(reg, { project, need }), release, index) : [];
   const written = [];
   const kept = [];
-  for (const rel of walk(from)) {
+  for (const rel of walk(from).filter((r) => !STARTER_OWN.has(r))) {
     const to = join(project, rel);
     if (existsSync(to)) {
       kept.push(rel);
