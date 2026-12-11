@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Core pin: open-silk `v0.7.0` → `v0.8.0-beta.20` (commit, package URLs and sha256 from the release `SHA256SUMS`), plus `@bizcity/server` (apps run on the Universal App Runner; attached to the `module` capability). 0.8 makes `fastify`, `kysely`, `pg`, `zod` (and `react` for web-shell) peer dependencies: the registry records `peers` per package and `peerVersions` (the versions the core is tested on); `deps` and `plan` now print them. Every capability `read` path still exists at the new commit (statuses unchanged). The library index has this release, so `starter` no longer reports `INDEX_STALE`.
 - `tools/opensilk.mjs starter` (bizcity-platform PHASE-006 BAS-03): copies the Business App Starter docs from the pinned `bizcity-platform` source (`BUSINESS-SPEC`, `00-CANON`, `CAPABILITY-MAP` pre-filled from `plan`, `ACCEPTANCE`, `AGENTS.md`, `CLAUDE.md`, PR template); never overwrites an existing file; reports `INDEX_STALE` when the pinned core release has no library index. New registry source `bizcity-platform` (pinned commit). Kit skill: one step after `fetch`.
 - OpenSilk repo standard: generated value statement and ecosystem blocks (from opensilk-growth), `docs/`, `examples/`, `BENCHMARKS.md`, `CONTRIBUTING.md`, SEO audit workflow.
 

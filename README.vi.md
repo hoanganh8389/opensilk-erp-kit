@@ -100,7 +100,7 @@ gì, và kiểm bằng bộ kiểm của lõi kế toán.
 
 | Dữ liệu | Chủ (đã ghim) | Bên khác giữ |
 | --- | --- | --- |
-| Định danh, chứng từ, phân quyền, action, khung giao diện | [open-silk](https://github.com/hoanganh8389/open-silk) `v0.7.0` (lõi) | dùng, không chép |
+| Định danh, chứng từ, phân quyền, action, khung giao diện | [open-silk](https://github.com/hoanganh8389/open-silk) `v0.8.0-beta.20` (lõi) | dùng, không chép |
 | Sổ cái, quy tắc định khoản, hàng hoá, đơn vị tính, chi nhánh, kho | [open-ketoan](https://github.com/hoanganh8389/open-ketoan) `v0.1.0` | bản chiếu theo `item_id` / mã |
 | Khách hàng và mọi lần chạm khách | [open-cake](https://github.com/hoanganh8389/open-cake) `v0.1.0` | `contact_ref` |
 | Nghiệp vụ đặc thù ngành của anh em | module của anh em | — |

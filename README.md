@@ -100,7 +100,7 @@ Ask before installing or changing anything, and verify with the kernel's checks.
 
 | Data | Owner (pinned) | Others keep |
 | --- | --- | --- |
-| Identities, documents, permissions, actions, shell | [open-silk](https://github.com/hoanganh8389/open-silk) `v0.7.0` (core) | use it, never copy it |
+| Identities, documents, permissions, actions, shell | [open-silk](https://github.com/hoanganh8389/open-silk) `v0.8.0-beta.20` (core) | use it, never copy it |
 | Ledger, posting rules, items, units, branches, warehouses | [open-ketoan](https://github.com/hoanganh8389/open-ketoan) `v0.1.0` | a projection keyed by `item_id` / codes |
 | Customers and every touch with them | [open-cake](https://github.com/hoanganh8389/open-cake) `v0.1.0` | a `contact_ref` |
 | Your industry logic | your modules | — |

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { loadRegistry, plan, deps, verify, fetchSources, installSkill, nodeSatisfies, starter, indexStatus, verCmp, pinnedCoreRelease } from './opensilk.mjs';
+import { loadRegistry, plan, deps, peerDeps, verify, fetchSources, installSkill, nodeSatisfies, starter, indexStatus, verCmp, pinnedCoreRelease } from './opensilk.mjs';
 import { mkdirSync } from 'node:fs';
 
 const reg = loadRegistry();
@@ -140,6 +140,15 @@ test('starter: --dry-run writes nothing; index has the pinned release ⇒ ok; no
   const bare = starter(reg, { project: tmp(), need: [firstNeed] });
   assert.equal(bare.ok, false);
   assert.match(bare.problems[0], /not vendored .*run fetch/);
+});
+
+test('peer dependencies: every declared peer has a tested version; deps of the core packages include them', () => {
+  const versions = Object.assign({}, ...Object.values(reg.sources).map((s) => s.peerVersions ?? {}));
+  for (const [name, p] of Object.entries(allPkgs)) for (const peer of p.peers ?? []) assert.ok(versions[peer], `${name} -> peer ${peer} without peerVersions`);
+  const all = peerDeps(reg, {});
+  if (Object.values(allPkgs).some((p) => (p.peers ?? []).length)) assert.ok(Object.keys(all).length > 0);
+  for (const v of Object.values(all)) assert.match(v, /^\d+\.\d+\.\d+$/, 'exact tested version, not a range');
+  assert.deepEqual(plan(reg, { project: tmp(), need: [firstNeed] }).peerDependencies, peerDeps(reg, { need: [firstNeed] }));
 });
 
 test('nodeSatisfies', () => {
