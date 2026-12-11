@@ -39,6 +39,8 @@ Present a one-page plan: which app owns which data (table above), which module s
 
 `node <kit>/tools/opensilk.mjs fetch --project <app>` vendors all three read-only into `<app>/.opensilk/`; add `.opensilk/` to `.gitignore`. Running open-ketoan and open-cake as services follows each one's README in the vendored copy; do not start servers or create databases without approval.
 
+Then add the Business App Starter docs (bizcity-platform PHASE-006): `node <kit>/tools/opensilk.mjs starter --project <app> --need <needs> --dry-run`, show the list, and after approval run it without `--dry-run`. It writes `docs/BUSINESS-SPEC.md` (the user describes the business with numeric examples), `docs/00-CANON.md`, `docs/CAPABILITY-MAP.md` (pre-filled from the plan as undecided candidates), `docs/ACCEPTANCE.md`, `AGENTS.md`, `CLAUDE.md` and a PR template, and **never overwrites an existing file** (re-running is safe; a kept map returns its rows to merge by hand). If it reports `INDEX_STALE`, verify each map row in the vendored source at the pinned tag, not in the library index.
+
 ## 4. Read only what the plan lists
 
 Each source's `AGENTS.md` first, then `readFirst`, then the plan's `read` files. For anything touching money or stock, `skills/open-ketoan-standard/SKILL.md` in the open-ketoan copy is mandatory. Docs are partly in Vietnamese; read them as they are and answer in the user's language.

@@ -7,6 +7,9 @@
 //   fetch         [--project <dir>] [--dry-run]    vendor each pinned source read-only into <project>/.opensilk/<id>
 //   verify        [--project <dir>]                vendored commits, no local edits, registry paths, pinned deps, Node
 //   install-skill [--project <dir>] [--dry-run]    copy the kit's skills into <project>/.claude/skills and .agents/skills
+//   starter       [--project <dir>] [--need a,b] [--dry-run]  copy the Business App Starter docs (pinned source) into the project,
+//                 never overwriting an existing file; pre-fill docs/CAPABILITY-MAP.md from plan; report INDEX_STALE
+//                 when the pinned core release has no library index (bizcity-platform PHASE-006 BAS-03)
 
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, mkdirSync, writeFileSync, readdirSync } from 'node:fs';
@@ -192,6 +195,119 @@ export function installSkill(reg, { project, dryRun }) {
   return { ok: true, written: targets.map((t) => t.to) };
 }
 
+/** The pinned source that carries the Business App Starter docs (registry field `starter`), if any. */
+function starterSource(reg) {
+  const hit = Object.entries(reg.sources).find(([, s]) => s.starter);
+  return hit ? { id: hit[0], ...hit[1] } : null;
+}
+
+/** Core release the kit pins, read from the package URLs (…/releases/download/v<release>/…). */
+export function pinnedCoreRelease(reg) {
+  for (const p of Object.values(allPackages(reg))) {
+    const m = /\/releases\/download\/v([^/]+)\//.exec(p.url);
+    if (m) return m[1];
+  }
+  return null;
+}
+
+/** Version order where a pre-release sorts before its release (0.8.0-beta.2 < 0.8.0-beta.10 < 0.8.0). */
+export function verCmp(a, b) {
+  const parts = (v) => v.split(/[.-]/).map((x) => (/^\d+$/.test(x) ? Number(x) : x));
+  const pa = parts(a);
+  const pb = parts(b);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const x = pa[i];
+    const y = pb[i];
+    if (x === y) continue;
+    if (x === undefined) return typeof y === 'string' ? 1 : -1;
+    if (y === undefined) return typeof x === 'string' ? -1 : 1;
+    if (typeof x === typeof y) return x < y ? -1 : 1;
+    return typeof x === 'number' ? 1 : -1;
+  }
+  return 0;
+}
+
+/** Same meaning as bizcity-platform `library-agent indexStatus`: no index for the pinned release ⇒ INDEX_STALE + nearest older (reference only). */
+export function indexStatus(releases, requested) {
+  const have = [...releases].sort(verCmp);
+  if (requested && have.includes(requested)) return { status: 'ok', requested, nearest_older: null };
+  const older = requested ? have.filter((r) => verCmp(r, requested) < 0) : [];
+  return { status: 'INDEX_STALE', requested, nearest_older: older.at(-1) ?? null };
+}
+
+function walk(dir, base = dir) {
+  const out = [];
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, e.name);
+    if (e.isDirectory()) out.push(...walk(p, base));
+    else out.push(p.slice(base.length + 1).replaceAll('\\', '/'));
+  }
+  return out.sort();
+}
+
+const cell = (v) => String(v ?? '').replaceAll('|', '/').replace(/\s+/g, ' ').trim();
+
+/** Rows for docs/CAPABILITY-MAP.md from plan: candidates only — the agent verifies and decides. */
+export function capabilityRows(p, release, index) {
+  const idx = index.status === 'ok' ? 'OK' : `INDEX_STALE (gần nhất: ${index.nearest_older ?? 'không có'})`;
+  const rows = [];
+  for (const c of p.reuse) rows.push(`| ${cell(c.title ?? c.id)} (${c.id}) |  | ${cell(c.title ?? c.id)} | ${release ?? '?'} | ${idx} | ${cell(c.read.join(', '))} | chưa quyết — ứng viên REUSE (${c.status}) | ${cell(c.limits)} |  |  |`);
+  for (const c of p.notYetAvailable) rows.push(`| ${cell(c.title ?? c.id)} (${c.id}) |  | ${cell(c.title ?? c.id)} | ${release ?? '?'} | ${idx} | lõi chưa có (planned) | chưa quyết — A hoặc C | ${cell(c.limits)} |  |  |`);
+  for (const d of p.customWork?.domains ?? []) rows.push(`| ${cell(d)} |  |  |  | — | — | C | nghiệp vụ của app (kit: outOfScope) |  |  |`);
+  return rows;
+}
+
+/** Copy the Business App Starter into the project. Existing files are kept untouched, so re-running is safe. */
+export function starter(reg, { project, need = [], dryRun }) {
+  const src = starterSource(reg);
+  if (!src) return { ok: false, problems: ['no pinned source carries the starter (registry field "starter")'] };
+  const vend = join(project, vendorDir(src.id));
+  if (!existsSync(join(vend, '.git'))) return { ok: false, problems: [`${src.id} not vendored at ${vendorDir(src.id)} (run fetch)`] };
+  const from = join(vend, src.starter);
+  if (!existsSync(from)) return { ok: false, problems: [`${src.id}: ${src.starter} missing at the pinned commit`] };
+  const release = pinnedCoreRelease(reg);
+  const lib = readJsonIf(join(vend, src.library ?? 'library', 'index.json'));
+  const index = indexStatus((lib?.repos?.['open-silk']?.releases ?? []).map((r) => r.release), release);
+  const rows = need.length ? capabilityRows(plan(reg, { project, need }), release, index) : [];
+  const written = [];
+  const kept = [];
+  for (const rel of walk(from)) {
+    const to = join(project, rel);
+    if (existsSync(to)) {
+      kept.push(rel);
+      continue;
+    }
+    let body = readFileSync(join(from, rel), 'utf8');
+    if (rel === 'docs/CAPABILITY-MAP.md' && rows.length) {
+      const eol = body.includes('\r\n') ? '\r\n' : '\n';
+      body = body.split(eol).flatMap((l) => (l.startsWith('| <vd:') ? rows : [l])).join(eol);
+    }
+    if (!dryRun) {
+      mkdirSync(dirname(to), { recursive: true });
+      writeFileSync(to, body);
+    }
+    written.push(rel);
+  }
+  const mapKept = kept.includes('docs/CAPABILITY-MAP.md');
+  return {
+    ok: true,
+    ...(dryRun ? { dryRun: true } : {}),
+    source: { id: src.id, commit: src.commit },
+    written,
+    kept,
+    coreRelease: release,
+    index,
+    capabilityMap: { rows: rows.length, ...(mapKept && rows.length ? { kept: true, mergeByHand: rows } : {}) },
+    next: [
+      'fill docs/BUSINESS-SPEC.md with the user (examples with numbers)',
+      index.status === 'ok'
+        ? 'search the library at the pinned release for each docs/CAPABILITY-MAP.md row'
+        : 'INDEX_STALE: verify each row in the vendored source at the pinned tag, not in the library index',
+      'decide REUSE / ADAPT / A / B / C per row; keep docs/ACCEPTANCE.md up to date',
+    ],
+  };
+}
+
 function main() {
   let parsed;
   try {
@@ -208,6 +324,7 @@ function main() {
     fetch: () => fetchSources(reg, opts),
     verify: () => verify(reg, opts),
     'install-skill': () => installSkill(reg, opts),
+    starter: () => starter(reg, opts),
   };
   if (!commands[command]) {
     console.error(`usage: opensilk <${Object.keys(commands).join('|')}> [--project <dir>] [--need a,b] [--dry-run]`);
