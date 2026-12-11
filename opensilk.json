@@ -19,7 +19,7 @@
         "docs/FOUNDATION.md",
         "docs/ARCHITECTURE.md"
       ],
-      "note": "0.8: fastify, kysely, pg, zod (and react for web-shell) are peer dependencies — the app declares them at peerVersions (tested by the core); deps prints them",
+      "note": "0.8: fastify, kysely, pg, zod (and react for web-shell) are peer dependencies — the app declares them at peerVersions (tested by the core); `peers` of a package is the closure, including peers of the @bizcity packages it depends on (server and module-sdk pull in platform); deps prints them",
       "peerVersions": { "fastify": "5.12.8", "kysely": "0.28.20", "pg": "8.13.1", "zod": "4.6.7", "react": "18.3.1" },
       "packages": {
         "@bizcity/contracts": {
@@ -35,12 +35,12 @@
         "@bizcity/module-sdk": {
           "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.20/bizcity-module-sdk-0.8.0-beta.20.tgz",
           "sha256": "c52dda1593e01ee3e414ab14e941e6eb248c248abc4b52825bb2a85d3f531799",
-          "peers": ["kysely", "zod"]
+          "peers": ["fastify", "kysely", "pg", "zod"]
         },
         "@bizcity/server": {
           "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.20/bizcity-server-0.8.0-beta.20.tgz",
           "sha256": "3a77ba4206682d5317327681c0c674e7706abafc0de59c29e9600251966679b2",
-          "peers": ["fastify", "kysely"]
+          "peers": ["fastify", "kysely", "pg", "zod"]
         },
         "@bizcity/web-shell": {
           "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.20/bizcity-web-shell-0.8.0-beta.20.tgz",
