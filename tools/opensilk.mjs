@@ -3,7 +3,7 @@
 // The kit's opensilk.json is the only source of truth: pinned sources (repo + commit), capabilities, needs.
 // Commands (JSON on stdout; exit 0 = ok, 1 = problems found, 2 = usage error):
 //   plan          [--project <dir>] [--need a,b]   read-only: map business needs to verified capabilities
-//   deps          [--project <dir>] [--need a,b]   read-only: pinned package entries for package.json
+//   deps          [--project <dir>] [--need a,b]   read-only: pinned package entries for package.json (+ peer dependencies at tested versions)
 //   fetch         [--project <dir>] [--dry-run]    vendor each pinned source read-only into <project>/.opensilk/<id>
 //   verify        [--project <dir>]                vendored commits, no local edits, registry paths, pinned deps, Node
 //   install-skill [--project <dir>] [--dry-run]    copy the kit's skills into <project>/.claude/skills and .agents/skills
@@ -99,6 +99,7 @@ export function plan(reg, { project, need }) {
     notYetAvailable: caps.filter((c) => c.status === 'planned'),
     customWork: reg.outOfScope,
     packages: Object.fromEntries(wanted.map((p) => [p, pkgs[p].url])),
+    peerDependencies: peerDeps(reg, { need }),
     readFirst: sourceIds.flatMap((id) => (reg.sources[id].readFirst ?? []).map((p) => `${vendorDir(id)}/${p}`)),
     steps: [
       'fetch: vendor the pinned sources read-only (needs approval)',
@@ -115,6 +116,17 @@ export function deps(reg, { need = [] } = {}) {
   const pkgs = allPackages(reg);
   const names = need.length ? [...new Set(capsFor(reg, need).flatMap((c) => c.packages ?? []))] : Object.keys(pkgs);
   return Object.fromEntries(names.sort().map((n) => [n, pkgs[n].url]));
+}
+
+/** Peer dependencies the chosen @bizcity packages need (core 0.8: the app declares them), at the versions the core is tested on. */
+export function peerDeps(reg, { need = [] } = {}) {
+  const versions = Object.assign({}, ...Object.values(reg.sources).map((s) => s.peerVersions ?? {}));
+  const pkgs = allPackages(reg);
+  const names = Object.keys(deps(reg, { need }));
+  const peers = [...new Set(names.flatMap((n) => pkgs[n].peers ?? []))].sort();
+  const missing = peers.filter((p) => !versions[p]);
+  if (missing.length) throw new Error(`registry: no peerVersions for ${missing.join(', ')}`);
+  return Object.fromEntries(peers.map((p) => [p, versions[p]]));
 }
 
 function git(args, cwd) {
@@ -320,7 +332,7 @@ function main() {
   const reg = loadRegistry();
   const commands = {
     plan: () => plan(reg, opts),
-    deps: () => ({ dependencies: deps(reg, opts) }),
+    deps: () => ({ dependencies: { ...deps(reg, opts), ...peerDeps(reg, opts) } }),
     fetch: () => fetchSources(reg, opts),
     verify: () => verify(reg, opts),
     'install-skill': () => installSkill(reg, opts),
