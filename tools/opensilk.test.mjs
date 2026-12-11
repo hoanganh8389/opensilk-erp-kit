@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { loadRegistry, plan, deps, verify, fetchSources, installSkill, nodeSatisfies } from './opensilk.mjs';
+import { loadRegistry, plan, deps, verify, fetchSources, installSkill, nodeSatisfies, starter, indexStatus, verCmp, pinnedCoreRelease } from './opensilk.mjs';
+import { mkdirSync } from 'node:fs';
 
 const reg = loadRegistry();
 const tmp = () => mkdtempSync(join(tmpdir(), 'opensilk-'));
@@ -79,6 +80,66 @@ test('install-skill writes every skill to both agent locations with the kit path
     assert.ok(!body.includes('<kit>'), f);
     assert.match(body, /^---\nname: /, f);
   }
+});
+
+// bizcity-platform PHASE-006 BAS-03: the Business App Starter is installed from a pinned source, never over existing files.
+const starterSrc = Object.entries(reg.sources).find(([, s]) => s.starter);
+
+/** A project with a fake vendored starter source: two template files + a library index listing `releases`. */
+function starterProject(releases) {
+  const project = tmp();
+  const [id, s] = starterSrc;
+  const vend = join(project, '.opensilk', id);
+  mkdirSync(join(vend, '.git'), { recursive: true });
+  mkdirSync(join(vend, s.starter, 'docs'), { recursive: true });
+  writeFileSync(join(vend, s.starter, 'AGENTS.md'), '# AGENTS.md — <tên app>\n');
+  writeFileSync(join(vend, s.starter, 'docs', 'CAPABILITY-MAP.md'), '# map\n\n| Năng lực | x |\n|---|---|\n| <vd: example> | x |\n');
+  mkdirSync(join(vend, s.library), { recursive: true });
+  writeFileSync(join(vend, s.library, 'index.json'), JSON.stringify({ repos: { 'open-silk': { releases: releases.map((release) => ({ release })) } } }));
+  return project;
+}
+
+test('registry: exactly one pinned source carries the starter, with its library', () => {
+  assert.ok(starterSrc, 'a source with "starter"');
+  assert.equal(Object.values(reg.sources).filter((s) => s.starter).length, 1);
+  assert.ok(starterSrc[1].library);
+});
+
+test('verCmp and indexStatus: pre-releases order, INDEX_STALE names the nearest older index only', () => {
+  assert.deepEqual(['0.8.0', '0.8.0-beta.10', '0.7.0', '0.8.0-beta.2'].sort(verCmp), ['0.7.0', '0.8.0-beta.2', '0.8.0-beta.10', '0.8.0']);
+  assert.deepEqual(indexStatus(['0.8.0-beta.18', '0.8.0-beta.16'], '0.8.0-beta.20'), { status: 'INDEX_STALE', requested: '0.8.0-beta.20', nearest_older: '0.8.0-beta.18' });
+  assert.equal(indexStatus(['0.8.0-beta.18'], '0.8.0-beta.18').status, 'ok');
+  assert.equal(indexStatus(['0.8.0-beta.16'], '0.7.0').nearest_older, null);
+  assert.match(pinnedCoreRelease(reg), /^\d+\.\d+\.\d+/);
+});
+
+test('starter: copies the docs, pre-fills the capability map, then never overwrites (re-run, user edits)', () => {
+  const project = starterProject([]);
+  const out = starter(reg, { project, need: [firstNeed] });
+  assert.equal(out.ok, true);
+  assert.deepEqual(out.written, ['AGENTS.md', 'docs/CAPABILITY-MAP.md']);
+  const map = readFileSync(join(project, 'docs', 'CAPABILITY-MAP.md'), 'utf8');
+  assert.ok(!map.includes('| <vd:'), 'example row replaced');
+  assert.ok(out.capabilityMap.rows > 0 && map.includes('chưa quyết — ứng viên REUSE'), 'plan rows written as undecided candidates');
+  assert.equal(out.index.status, 'INDEX_STALE');
+  writeFileSync(join(project, 'AGENTS.md'), 'user content\n');
+  const again = starter(reg, { project, need: [firstNeed] });
+  assert.deepEqual(again.written, []);
+  assert.deepEqual(again.kept, ['AGENTS.md', 'docs/CAPABILITY-MAP.md']);
+  assert.equal(readFileSync(join(project, 'AGENTS.md'), 'utf8'), 'user content\n');
+  assert.ok(again.capabilityMap.mergeByHand.length > 0, 'kept map: rows returned for a manual merge');
+});
+
+test('starter: --dry-run writes nothing; index has the pinned release ⇒ ok; not vendored ⇒ problem', () => {
+  const project = starterProject([pinnedCoreRelease(reg)]);
+  const dry = starter(reg, { project, need: [firstNeed], dryRun: true });
+  assert.equal(dry.dryRun, true);
+  assert.equal(dry.index.status, 'ok');
+  assert.deepEqual(dry.written, ['AGENTS.md', 'docs/CAPABILITY-MAP.md']);
+  assert.throws(() => readFileSync(join(project, 'AGENTS.md')));
+  const bare = starter(reg, { project: tmp(), need: [firstNeed] });
+  assert.equal(bare.ok, false);
+  assert.match(bare.problems[0], /not vendored .*run fetch/);
 });
 
 test('nodeSatisfies', () => {

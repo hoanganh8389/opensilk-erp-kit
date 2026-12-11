@@ -66,6 +66,16 @@
         "docs/contracts/README.md"
       ],
       "packages": {}
+    },
+    "bizcity-platform": {
+      "role": "standards and Business App Starter docs (bizcity-platform PHASE-006)",
+      "repo": "https://github.com/hoanganh8389/bizcity-platform.git",
+      "ref": "main",
+      "commit": "ac67df9059efb02650ec9465e6831523a05bff3b",
+      "license": "GPL-2.0-or-later",
+      "readFirst": ["templates/business-app-starter/README.md", "skills/library-first/SKILL.md"],
+      "starter": "templates/business-app-starter",
+      "library": "library"
     }
   },
   "capabilities": {
