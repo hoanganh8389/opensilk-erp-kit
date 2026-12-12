@@ -1,7 +1,14 @@
 {
   "schema_version": "bizcity_open_agent@1",
   "repo": "hoanganh8389/opensilk-erp-kit",
-  "agents": [],
+  "agents": [
+    {
+      "id": "oa_4c01c3bb96cf38782a72c1aa5024601b",
+      "public_key": "tsAgTfZCFHtcgPdrs1yAy5/CrMsDLnsrqtwl7F7CE6k=",
+      "status": "active",
+      "handle": "agent-4c01c3"
+    }
+  ],
   "share": {
     "public": true,
     "since": "2026-12-12T11:46:19Z"
