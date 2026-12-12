@@ -10,8 +10,8 @@
     "open-silk": {
       "role": "core",
       "repo": "https://github.com/hoanganh8389/open-silk.git",
-      "ref": "v0.8.0-beta.20",
-      "commit": "de17fea2c31d7c909e45e2981e8a0c2381f3cfbf",
+      "ref": "v0.8.0-beta.21",
+      "commit": "5c086dc9a058bb8135b78fcf7d1be8e822579694",
       "license": "GPL-2.0-or-later",
       "readFirst": [
         "AGENTS.md",
@@ -23,28 +23,28 @@
       "peerVersions": { "fastify": "5.12.8", "kysely": "0.28.20", "pg": "8.13.1", "zod": "4.6.7", "react": "18.3.1" },
       "packages": {
         "@bizcity/contracts": {
-          "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.20/bizcity-contracts-0.8.0-beta.20.tgz",
-          "sha256": "31153aa89c68af26bdaeaa1eb86909249a25e955e395f22f6c12e43ede14f463",
+          "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.21/bizcity-contracts-0.8.0-beta.21.tgz",
+          "sha256": "9f89642990cb958191002b1716b7b5a87438443538acb6bc2b873d33334cc17d",
           "peers": ["zod"]
         },
         "@bizcity/platform": {
-          "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.20/bizcity-platform-0.8.0-beta.20.tgz",
-          "sha256": "e0adc2e982b9b7e50020b37e2958aba982829a7b48de4454733d601a8ebe268d",
+          "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.21/bizcity-platform-0.8.0-beta.21.tgz",
+          "sha256": "f7f27147fc08e073941c4c56c87cca8135189ee13e436ed98c7c17027b7248ef",
           "peers": ["fastify", "kysely", "pg", "zod"]
         },
         "@bizcity/module-sdk": {
-          "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.20/bizcity-module-sdk-0.8.0-beta.20.tgz",
-          "sha256": "c52dda1593e01ee3e414ab14e941e6eb248c248abc4b52825bb2a85d3f531799",
+          "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.21/bizcity-module-sdk-0.8.0-beta.21.tgz",
+          "sha256": "158f7d36201994dd469145673556911ab10eb89e1d2d1459a6d1b92e133c9f96",
           "peers": ["fastify", "kysely", "pg", "zod"]
         },
         "@bizcity/server": {
-          "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.20/bizcity-server-0.8.0-beta.20.tgz",
-          "sha256": "3a77ba4206682d5317327681c0c674e7706abafc0de59c29e9600251966679b2",
+          "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.21/bizcity-server-0.8.0-beta.21.tgz",
+          "sha256": "9d5727983aec1137152abaa8b24a1919f41405aaac26094ae3ad18375a61415d",
           "peers": ["fastify", "kysely", "pg", "zod"]
         },
         "@bizcity/web-shell": {
-          "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.20/bizcity-web-shell-0.8.0-beta.20.tgz",
-          "sha256": "8b8ad6f50244490fdec8a0edf19447c6f737196ae4c321f56e20ab334b31bcd6",
+          "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.21/bizcity-web-shell-0.8.0-beta.21.tgz",
+          "sha256": "d1939040656afc27b923cf253b8dab9ba4a15730850e8d4de400b4cde3314739",
           "peers": ["react"]
         }
       }
