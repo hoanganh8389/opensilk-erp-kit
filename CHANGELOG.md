@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Core pin: open-silk `v0.8.0-beta.20` → `v0.8.0-beta.21` (commit, package URLs and sha256 from the release `SHA256SUMS`).
+
 - `starter` prepares the optional Open Agent bridge from its pinned source: a local agent identity, no account, no network, nothing written to the project. It never blocks the starter; `OPENSILK_NO_AGENT=1` skips it.
 
 - Fix: `starter` no longer copies the template's own `README.md` (it describes the starter, not the app). Found by the PHASE-006 pilot (finding 3).
