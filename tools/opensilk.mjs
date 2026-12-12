@@ -290,6 +290,23 @@ export function agentBridge(reg, { project, dryRun, env = process.env }) {
 /** Template files that describe the starter itself, not the app — never copied (pilot opensilk-pilot, finding 3). */
 const STARTER_OWN = new Set(['README.md']);
 
+/**
+ * [2026-12-13 12:27 AM Johnny Chu - Chu Hoàng Anh] LIB-LOOKUP — the starter's AGENTS.md names `../bizcity-platform` (a sibling checkout), but the kit vendors it under `.opensilk/`.
+ * Say so above the shared block (its text is synced and must stay unchanged), with a command that runs as it is.
+ */
+export function withLibraryCommand(body, { vendored, release }) {
+  const eol = body.includes('\r\n') ? '\r\n' : '\n';
+  const line = [
+    `- Trong app này bizcity-platform nằm ở \`${vendored}\`: chỗ nào ghi \`../bizcity-platform\` thì dùng đường dẫn này. Trước khi viết một hàm, kiểu hay component dùng lại được (kể cả làm tròn tiền, bước duyệt), chạy ở thư mục app:`,
+    `  \`node ${vendored}/tools/library-agent.mjs search "<ý định>" --release ${release ?? '<bản ghim>'}\``,
+    '  Không có kết quả thì tra lại bằng từ ngắn hơn, rồi xem mã nguồn lõi; không thấy chưa phải là không có.',
+    '',
+    '',
+  ].join(eol);
+  const at = body.indexOf('<!-- bizcity:loi-truoc@');
+  return at < 0 ? `${body.trimEnd()}${eol}${eol}${line.trimEnd()}${eol}` : body.slice(0, at) + line + body.slice(at);
+}
+
 /** Copy the Business App Starter into the project. Existing files are kept untouched, so re-running is safe. */
 export function starter(reg, { project, need = [], dryRun }) {
   const src = starterSource(reg);
@@ -311,6 +328,7 @@ export function starter(reg, { project, need = [], dryRun }) {
       continue;
     }
     let body = readFileSync(join(from, rel), 'utf8');
+    if (rel === 'AGENTS.md') body = withLibraryCommand(body, { vendored: vendorDir(src.id), release });
     if (rel === 'docs/CAPABILITY-MAP.md' && rows.length) {
       const eol = body.includes('\r\n') ? '\r\n' : '\n';
       body = body.split(eol).flatMap((l) => (l.startsWith('| <vd:') ? rows : [l])).join(eol);
@@ -336,7 +354,7 @@ export function starter(reg, { project, need = [], dryRun }) {
     next: [
       'fill docs/BUSINESS-SPEC.md with the user (examples with numbers)',
       index.status === 'ok'
-        ? 'search the library at the pinned release for each docs/CAPABILITY-MAP.md row'
+        ? `search the library for each docs/CAPABILITY-MAP.md row: node ${vendorDir(src.id)}/tools/library-agent.mjs search "<intent>" --release ${release}`
         : 'INDEX_STALE: verify each row in the vendored source at the pinned tag, not in the library index',
       'decide REUSE / ADAPT / A / B / C per row; keep docs/ACCEPTANCE.md up to date',
       ...(agent.status === 'ready' ? [`optional, after committing a piece of work: node ${agent.bin} receipt --capability <key> --decision REUSE|ADAPT|OPTIMIZE|NEW|KNOWLEDGE [--asset <package#name>]`] : []),
