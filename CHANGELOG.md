@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Pins: open-silk `v0.8.0-beta.21` → `v0.8.0-beta.22`; bizcity-platform (standards and library) → `d83f0add`.
+
 - `bizcity-platform` pin moved to `d83f0ad`: a library search for "manager approves a transfer" now finds the core `Workflow`. <!-- [2026-12-13 01:12 AM Johnny Chu - Chu Hoàng Anh] LIB-LOOKUP -->
 
 - Library search works in apps built with the kit: <!-- [2026-12-13 12:27 AM Johnny Chu - Chu Hoàng Anh] LIB-LOOKUP --> `starter` writes the command with the vendored path into `AGENTS.md` (the shared block names a sibling checkout the kit does not create), the skill asks for the search before writing a reusable function, and `bizcity-platform` moves to a commit whose library has the pinned core release (it answered `INDEX_STALE` before).
