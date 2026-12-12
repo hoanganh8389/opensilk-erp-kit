@@ -8,12 +8,12 @@
 //   verify        [--project <dir>]                vendored commits, no local edits, registry paths, pinned deps, Node
 //   install-skill [--project <dir>] [--dry-run]    copy the kit's skills into <project>/.claude/skills and .agents/skills
 //   starter       [--project <dir>] [--need a,b] [--dry-run]  copy the Business App Starter docs (pinned source) into the project,
-//                 never overwriting an existing file; pre-fill docs/CAPABILITY-MAP.md from plan; report INDEX_STALE
+//                 never overwriting an existing file or duplicating a document the repo maps to a skeleton slot; pre-fill docs/CAPABILITY-MAP.md from plan; report INDEX_STALE
 //                 when the pinned core release has no library index (bizcity-platform PHASE-006 BAS-03)
 
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, mkdirSync, writeFileSync, readdirSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const KIT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -265,7 +265,7 @@ export function capabilityRows(p, release, index) {
   const rows = [];
   for (const c of p.reuse) rows.push(`| ${cell(c.title ?? c.id)} (${c.id}) |  | ${cell(c.title ?? c.id)} | ${release ?? '?'} | ${idx} | ${cell(c.read.join(', '))} | chưa quyết — ứng viên REUSE (${c.status}) | ${cell(c.limits)} |  |  |`);
   for (const c of p.notYetAvailable) rows.push(`| ${cell(c.title ?? c.id)} (${c.id}) |  | ${cell(c.title ?? c.id)} | ${release ?? '?'} | ${idx} | lõi chưa có (planned) | chưa quyết — A hoặc C | ${cell(c.limits)} |  |  |`);
-  for (const d of p.customWork?.domains ?? []) rows.push(`| ${cell(d)} |  |  |  | — | — | C | nghiệp vụ của app (kit: outOfScope) |  |  |`);
+  // [2026-12-13 02:39 AM Johnny Chu - Chu Hoàng Anh] BAS-09 — outOfScope is what the kit does not cover, not what this app needs: no rows for it (the pilot got five unrelated "C" rows).
   return rows;
 }
 
@@ -307,6 +307,58 @@ export function withLibraryCommand(body, { vendored, release }) {
   return at < 0 ? `${body.trimEnd()}${eol}${eol}${line.trimEnd()}${eol}` : body.slice(0, at) + line + body.slice(at);
 }
 
+/**
+ * [2026-12-13 02:39 AM Johnny Chu - Chu Hoàng Anh] BAS-09 — retrofit: a repo that already has its documents keeps one source per skeleton slot (bizcity_app_skeleton@1 §2b).
+ * Template file → slot and the other places the standard accepts.
+ */
+const SLOT_OF = {
+  'docs/00-CANON.md': { slot: 'CANON' },
+  'docs/architecture/README.md': { slot: 'ARCHITECTURE', also: ['docs/ARCHITECTURE.md'] },
+  'docs/architecture/DOMAIN-MODEL.md': { slot: 'DOMAIN-MODEL' },
+  'docs/BUSINESS-SPEC.md': { slot: 'BUSINESS-SPEC' },
+  'docs/CAPABILITY-MAP.md': { slot: 'CAPABILITY-MAP' },
+  'docs/ACCEPTANCE.md': { slot: 'ACCEPTANCE' },
+  'CONTRIBUTING.md': { slot: 'CONTRIBUTING', also: ['.github/CONTRIBUTING.md'] },
+};
+
+/** Slots the repo maps (or marks NOT_APPLICABLE) in its `bizcity:khung@1` table: { SLOT: 'path' | 'NOT_APPLICABLE' }. */
+export function mappedSlots(project) {
+  const out = {};
+  for (const f of ['docs/architecture/README.md', 'docs/ARCHITECTURE.md']) {
+    const at = join(project, f);
+    const m = existsSync(at) && /<!-- bizcity:khung@1[^\n]*\n([\s\S]*?)<!-- \/bizcity:khung -->/.exec(readFileSync(at, 'utf8'));
+    if (!m) continue;
+    for (const line of m[1].split(/\r?\n/)) {
+      const [slot, target] = line.split('|').slice(1, 3).map((c) => c.trim());
+      if (/\bNOT_APPLICABLE\b/.test(target ?? '')) out[slot] = 'NOT_APPLICABLE';
+      else { const p = /`([^`]+)`/.exec(target ?? ''); if (p) out[slot] = p[1]; }
+    }
+    break;
+  }
+  return out;
+}
+
+/** The existing file (any letter case: PULL_REQUEST_TEMPLATE.md) or mapped document that already fills this template file's place, else null. */
+export function existingFor(project, rel, mapped = mappedSlots(project), present = new Map()) {
+  const find = (p) => {
+    const dir = dirname(p);
+    if (!present.has(dir)) present.set(dir, existsSync(join(project, dir)) ? readdirSync(join(project, dir)) : []);
+    const hit = present.get(dir).find((n) => n.toLowerCase() === basename(p).toLowerCase());
+    return hit ? (dir === '.' ? hit : `${dir}/${hit}`) : null;
+  };
+  const s = SLOT_OF[rel];
+  if (s && mapped[s.slot] && mapped[s.slot] !== rel) return mapped[s.slot];
+  for (const p of [rel, ...(s?.also ?? [])]) { const hit = find(p); if (hit) return hit; }
+  return null;
+}
+
+/** Fill the facts the kit knows: app id and name, core release, standards commit. The rest stays a placeholder for people. */
+export function fillFacts(rel, body, { id, release, standards }) {
+  if (rel === 'bizcity.app.json') return body.replaceAll('ten-app', id).replace('"Tên app"', JSON.stringify(id));
+  if (rel === 'docs/00-CANON.md') return body.replace('<từ package.json>', release ? `\`v${release}\`` : '<từ package.json>').replace(/(bizcity-platform \(chuẩn, khối chung\) \| )<SHA>/, `$1\`${standards}\``);
+  return body;
+}
+
 /** Copy the Business App Starter into the project. Existing files are kept untouched, so re-running is safe. */
 export function starter(reg, { project, need = [], dryRun }) {
   const src = starterSource(reg);
@@ -318,16 +370,23 @@ export function starter(reg, { project, need = [], dryRun }) {
   const release = pinnedCoreRelease(reg);
   const lib = readJsonIf(join(vend, src.library ?? 'library', 'index.json'));
   const index = indexStatus((lib?.repos?.['open-silk']?.releases ?? []).map((r) => r.release), release);
-  const rows = need.length ? capabilityRows(plan(reg, { project, need }), release, index) : [];
+  const planned = need.length ? plan(reg, { project, need }) : null;
+  const rows = planned ? capabilityRows(planned, release, index) : [];
+  const mapped = mappedSlots(project);
+  const present = new Map(); // one directory listing per folder, taken before anything is written
+  const id = basename(project).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replaceAll('đ', 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'app';
   const written = [];
   const kept = [];
+  const keptAs = {};
   for (const rel of walk(from).filter((r) => !STARTER_OWN.has(r))) {
     const to = join(project, rel);
-    if (existsSync(to)) {
+    const have = existingFor(project, rel, mapped, present);
+    if (have || existsSync(to)) {
       kept.push(rel);
+      if (have && have !== rel) keptAs[rel] = have;
       continue;
     }
-    let body = readFileSync(join(from, rel), 'utf8');
+    let body = fillFacts(rel, readFileSync(join(from, rel), 'utf8'), { id, release, standards: src.commit });
     if (rel === 'AGENTS.md') body = withLibraryCommand(body, { vendored: vendorDir(src.id), release });
     if (rel === 'docs/CAPABILITY-MAP.md' && rows.length) {
       const eol = body.includes('\r\n') ? '\r\n' : '\n';
@@ -347,12 +406,16 @@ export function starter(reg, { project, need = [], dryRun }) {
     source: { id: src.id, commit: src.commit },
     written,
     kept,
+    ...(Object.keys(keptAs).length ? { keptAs } : {}),
     coreRelease: release,
     index,
     agent,
+    ...(planned?.unknownNeeds?.length ? { unknownNeeds: planned.unknownNeeds } : {}),
     capabilityMap: { rows: rows.length, ...(mapKept && rows.length ? { kept: true, mergeByHand: rows } : {}) },
     next: [
-      'fill docs/BUSINESS-SPEC.md with the user (examples with numbers)',
+      'fill docs/BUSINESS-SPEC.md with the user (examples with numbers); check bizcity.app.json (id, name, repo, axes)',
+      ...(kept.length && !Object.keys(mapped).length ? ['this repo already has documents: in docs/architecture/README.md point each skeleton slot (table bizcity:khung@1) at the document that already fills it, and delete template files that would be a second copy'] : []),
+      `check the skeleton: node ${vendorDir(src.id)}/tools/standard-check.mjs --repo . (SC-STD-6 and SC-STD-7 only warn)`,
       index.status === 'ok'
         ? `search the library for each docs/CAPABILITY-MAP.md row: node ${vendorDir(src.id)}/tools/library-agent.mjs search "<intent>" --release ${release}`
         : 'INDEX_STALE: verify each row in the vendored source at the pinned tag, not in the library index',
