@@ -87,6 +87,15 @@
       "readFirst": ["templates/business-app-starter/README.md", "skills/library-first/SKILL.md"],
       "starter": "templates/business-app-starter",
       "library": "library"
+    },
+    "open-agent": {
+      "role": "optional bridge: local agent identity and signed work receipts (bizcity-platform PHASE-007)",
+      "repo": "https://github.com/hoanganh8389/open-agent.git",
+      "ref": "main",
+      "commit": "b73fecb0de729e05c173e8696f0c48b4ae1af179",
+      "license": "GPL-2.0-or-later",
+      "readFirst": ["README.md"],
+      "bridge": "bin/open-agent.mjs"
     }
   },
   "capabilities": {

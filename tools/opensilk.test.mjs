@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { loadRegistry, plan, deps, peerDeps, verify, fetchSources, installSkill, nodeSatisfies, starter, indexStatus, verCmp, pinnedCoreRelease } from './opensilk.mjs';
+import { loadRegistry, plan, deps, peerDeps, verify, fetchSources, installSkill, nodeSatisfies, starter, agentBridge, indexStatus, verCmp, pinnedCoreRelease } from './opensilk.mjs';
 import { mkdirSync } from 'node:fs';
 
 const reg = loadRegistry();
@@ -112,6 +112,20 @@ test('verCmp and indexStatus: pre-releases order, INDEX_STALE names the nearest 
   assert.equal(indexStatus(['0.8.0-beta.18'], '0.8.0-beta.18').status, 'ok');
   assert.equal(indexStatus(['0.8.0-beta.16'], '0.7.0').nearest_older, null);
   assert.match(pinnedCoreRelease(reg), /^\d+\.\d+\.\d+/);
+});
+
+test('agent bridge: ready when vendored, and never in the way when missing, switched off or broken', () => {
+  const project = starterProject([]);
+  const at = join(project, '.opensilk', 'open-agent', 'bin');
+  assert.match(agentBridge(reg, { project }).reason, /not vendored/);
+  mkdirSync(at, { recursive: true });
+  writeFileSync(join(at, 'open-agent.mjs'), "console.log('agent ' + process.argv[2] + ' ' + (process.cwd().length > 0));");
+  assert.equal(agentBridge(reg, { project, dryRun: true }).status, 'would run');
+  assert.equal(agentBridge(reg, { project, env: { ...process.env, OPENSILK_NO_AGENT: '1' } }).status, 'skipped');
+  const out = starter(reg, { project, need: [firstNeed] });
+  assert.equal(out.agent.status, 'ready'); assert.equal(out.agent.message, 'agent init true'); assert.ok(out.next.some((x) => /open-agent\.mjs receipt/.test(x)));
+  writeFileSync(join(at, 'open-agent.mjs'), "console.error('no key'); process.exit(1);");
+  const broken = starter(reg, { project }); assert.equal(broken.ok, true); assert.equal(broken.agent.status, 'failed'); assert.match(broken.agent.reason, /no key/);
 });
 
 test('starter: copies the docs, pre-fills the capability map, then never overwrites (re-run, user edits)', () => {

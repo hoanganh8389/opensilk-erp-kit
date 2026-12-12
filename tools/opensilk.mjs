@@ -269,6 +269,24 @@ export function capabilityRows(p, release, index) {
   return rows;
 }
 
+/**
+ * [2026-12-12 06:35 PM Johnny Chu - Chu Hoàng Anh] MAT-10c — prepare the Open Agent bridge (source with `bridge`): local identity only, no network, no account, nothing written to the project.
+ * Optional by design: a missing bridge or a failure is reported and never stops the starter. `OPENSILK_NO_AGENT=1` skips it.
+ */
+export function agentBridge(reg, { project, dryRun, env = process.env }) {
+  const hit = Object.entries(reg.sources).find(([, s]) => s.bridge);
+  if (!hit) return { status: 'not in this kit' };
+  const bin = `${vendorDir(hit[0])}/${hit[1].bridge}`;
+  if (env.OPENSILK_NO_AGENT) return { status: 'skipped', reason: 'OPENSILK_NO_AGENT' };
+  if (!existsSync(join(project, bin))) return { status: 'skipped', reason: `${hit[0]} not vendored (run fetch)` };
+  if (dryRun) return { status: 'would run', command: `node ${bin} init` };
+  try {
+    return { status: 'ready', bin, message: execFileSync(process.execPath, [join(project, bin), 'init'], { cwd: project, env, encoding: 'utf8', timeout: 20_000, stdio: ['ignore', 'pipe', 'pipe'] }).trim() };
+  } catch (e) {
+    return { status: 'failed', reason: String(e.stderr || e.message).trim().slice(0, 300), note: 'optional: everything else works without it' };
+  }
+}
+
 /** Template files that describe the starter itself, not the app — never copied (pilot opensilk-pilot-dieu-chuyen, finding 3). */
 const STARTER_OWN = new Set(['README.md']);
 
@@ -304,6 +322,7 @@ export function starter(reg, { project, need = [], dryRun }) {
     written.push(rel);
   }
   const mapKept = kept.includes('docs/CAPABILITY-MAP.md');
+  const agent = agentBridge(reg, { project, dryRun });
   return {
     ok: true,
     ...(dryRun ? { dryRun: true } : {}),
@@ -312,6 +331,7 @@ export function starter(reg, { project, need = [], dryRun }) {
     kept,
     coreRelease: release,
     index,
+    agent,
     capabilityMap: { rows: rows.length, ...(mapKept && rows.length ? { kept: true, mergeByHand: rows } : {}) },
     next: [
       'fill docs/BUSINESS-SPEC.md with the user (examples with numbers)',
@@ -319,6 +339,7 @@ export function starter(reg, { project, need = [], dryRun }) {
         ? 'search the library at the pinned release for each docs/CAPABILITY-MAP.md row'
         : 'INDEX_STALE: verify each row in the vendored source at the pinned tag, not in the library index',
       'decide REUSE / ADAPT / A / B / C per row; keep docs/ACCEPTANCE.md up to date',
+      ...(agent.status === 'ready' ? [`optional, after committing a piece of work: node ${agent.bin} receipt --capability <key> --decision REUSE|ADAPT|OPTIMIZE|NEW|KNOWLEDGE [--asset <package#name>]`] : []),
     ],
   };
 }
