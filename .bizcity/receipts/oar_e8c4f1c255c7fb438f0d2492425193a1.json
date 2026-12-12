@@ -1,0 +1,28 @@
+{
+  "schema_version": "bizcity_agent_receipt@1",
+  "run_id": "b67fc65a-e736-4820-9f61-809096e04b87",
+  "repo": "hoanganh8389/opensilk-erp-kit",
+  "work": {
+    "base_sha": "42fae1994acfdb8740ffc23deeb471dadc61e663",
+    "files": 1,
+    "files_digest": "sha256:22297950a62fad774e0ac86425179b83bc2a6a74bbed9622abc62a36e142157d"
+  },
+  "discovery": [],
+  "decisions": [
+    {
+      "capability": "open-agent.claim",
+      "decision": "KNOWLEDGE",
+      "reason": "the maintainer lists their agent in this repository"
+    }
+  ],
+  "evidence": [],
+  "policy": "opensilk_common@1",
+  "created_at": "2026-12-12T15:02:35Z",
+  "receipt_id": "oar_e8c4f1c255c7fb438f0d2492425193a1",
+  "agent": "oa_4c01c3bb96cf38782a72c1aa5024601b",
+  "signature": {
+    "alg": "ed25519",
+    "public_key": "tsAgTfZCFHtcgPdrs1yAy5/CrMsDLnsrqtwl7F7CE6k=",
+    "value": "OfNMMoYJCQEml8r/Gg1gP3e8MTocTnvVswgM7/MEgYoCoPwFFVz1yfekr3F6mIS8bj58/O/bXA5pmp/LbsdgCg=="
+  }
+}
