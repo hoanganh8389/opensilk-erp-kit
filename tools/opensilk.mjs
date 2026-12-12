@@ -287,7 +287,7 @@ export function agentBridge(reg, { project, dryRun, env = process.env }) {
   }
 }
 
-/** Template files that describe the starter itself, not the app — never copied (pilot opensilk-pilot-dieu-chuyen, finding 3). */
+/** Template files that describe the starter itself, not the app — never copied (pilot opensilk-pilot, finding 3). */
 const STARTER_OWN = new Set(['README.md']);
 
 /** Copy the Business App Starter into the project. Existing files are kept untouched, so re-running is safe. */
