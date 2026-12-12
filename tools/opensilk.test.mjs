@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { loadRegistry, plan, deps, peerDeps, verify, fetchSources, installSkill, nodeSatisfies, starter, agentBridge, indexStatus, verCmp, pinnedCoreRelease } from './opensilk.mjs';
+import { loadRegistry, plan, deps, peerDeps, verify, fetchSources, installSkill, nodeSatisfies, starter, agentBridge, indexStatus, verCmp, pinnedCoreRelease, withLibraryCommand } from './opensilk.mjs';
 import { mkdirSync } from 'node:fs';
 
 const reg = loadRegistry();
@@ -171,4 +171,16 @@ test('nodeSatisfies', () => {
   assert.equal(nodeSatisfies('>=22.12', '22.12.0'), true);
   assert.equal(nodeSatisfies('>=22.12', '22.11.9'), false);
   assert.equal(nodeSatisfies('>=22.12', '24.0.0'), true);
+});
+
+// [2026-12-13 12:27 AM Johnny Chu - Chu Hoàng Anh] LIB-LOOKUP
+test('starter: AGENTS.md gives a library command that matches where the kit vendors bizcity-platform', () => {
+  const project = starterProject([pinnedCoreRelease(reg)]);
+  starter(reg, { project });
+  const agents = readFileSync(join(project, 'AGENTS.md'), 'utf8');
+  assert.ok(agents.includes(`node .opensilk/${starterSrc[0]}/tools/library-agent.mjs search "<ý định>" --release ${pinnedCoreRelease(reg)}`));
+  const block = '<!-- bizcity:loi-truoc@1 -->\nnode ../bizcity-platform/x\n<!-- /bizcity:loi-truoc -->\n';
+  const out = withLibraryCommand(`# app\n\n${block}`, { vendored: '.opensilk/bizcity-platform', release: '1.0.0' });
+  assert.ok(out.endsWith(block), 'the shared block is unchanged');
+  assert.ok(out.indexOf('library-agent.mjs') < out.indexOf('bizcity:loi-truoc'));
 });

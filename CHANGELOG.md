@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Library search works in apps built with the kit: <!-- [2026-12-13 12:27 AM Johnny Chu - Chu Hoàng Anh] LIB-LOOKUP --> `starter` writes the command with the vendored path into `AGENTS.md` (the shared block names a sibling checkout the kit does not create), the skill asks for the search before writing a reusable function, and `bizcity-platform` moves to a commit whose library has the pinned core release (it answered `INDEX_STALE` before).
 - Core pin: open-silk `v0.8.0-beta.20` → `v0.8.0-beta.21` (commit, package URLs and sha256 from the release `SHA256SUMS`).
 
 - `starter` prepares the optional Open Agent bridge from its pinned source: a local agent identity, no account, no network, nothing written to the project. It never blocks the starter; `OPENSILK_NO_AGENT=1` skips it.

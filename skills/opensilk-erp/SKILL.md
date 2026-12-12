@@ -47,6 +47,7 @@ Each source's `AGENTS.md` first, then `readFirst`, then the plan's `read` files.
 
 ## 5. Build the business part
 
+- **Search the library before writing a reusable function, type, action or component** (money rounding and approval steps included): `node .opensilk/bizcity-platform/tools/library-agent.mjs search "<intent>" --release <pinned core release>`, run from the app folder. It only reads. No match: search once more with a shorter word ("approval", not "manager approves a transfer"), then check the vendored source; "not found" is not proof that the core lacks it. <!-- [2026-12-13 12:27 AM Johnny Chu - Chu Hoàng Anh] LIB-LOOKUP -->
 - ERP modules use `@bizcity/module-sdk`; they post accounting documents through the kernel's posting gate only.
 - Never create a second item, customer, branch or warehouse table; project the owner's data by its immutable id.
 - Never hard-code accounts, tax rates or costing in modules.
