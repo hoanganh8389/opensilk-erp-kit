@@ -1,0 +1,30 @@
+{
+  "schema_version": "bizcity_agent_receipt@1",
+  "run_id": "deba08d0-1a5e-413b-96b2-d7f808a195d1",
+  "repo": "hoanganh8389/opensilk-erp-kit",
+  "work": {
+    "base_sha": "d09662b9263634f50f9f9e71cae033ff0614e709",
+    "files": 4,
+    "files_digest": "sha256:d2fa7e52063c516135380d56517a9d33425b5ac884452c741993944f873846d2"
+  },
+  "discovery": [
+    "thu-vien open-silk@0.8.0-beta.21 bol_search@2 sha256:6ecbb841236d q=\"khởi tạo máy chủ ứng dụng từ bản phát hành lõi\" => NOT_FOUND"
+  ],
+  "decisions": [
+    {
+      "capability": "release.core-pin",
+      "decision": "KNOWLEDGE",
+      "reason": "move the pinned core from beta.20 to beta.21"
+    }
+  ],
+  "evidence": [],
+  "policy": "opensilk_common@1",
+  "created_at": "2026-12-12T14:59:39Z",
+  "receipt_id": "oar_b3a468875c751fc6a7e7a67f691b83c1",
+  "agent": "oa_4c01c3bb96cf38782a72c1aa5024601b",
+  "signature": {
+    "alg": "ed25519",
+    "public_key": "tsAgTfZCFHtcgPdrs1yAy5/CrMsDLnsrqtwl7F7CE6k=",
+    "value": "8ehlvSyoNm728VHTcpsRFWx79+HTMpqurgo+05HQMUGmALbkuUJCdwdV/k+UzjfKPk1fx7E4FmLZlmJg6P4lCQ=="
+  }
+}
