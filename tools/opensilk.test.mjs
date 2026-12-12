@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { loadRegistry, plan, deps, peerDeps, verify, fetchSources, installSkill, nodeSatisfies, starter, agentBridge, indexStatus, verCmp, pinnedCoreRelease, withLibraryCommand } from './opensilk.mjs';
+import { loadRegistry, plan, deps, peerDeps, verify, fetchSources, installSkill, nodeSatisfies, starter, agentBridge, indexStatus, verCmp, mappedSlots, existingFor, fillFacts, capabilityRows, pinnedCoreRelease, withLibraryCommand } from './opensilk.mjs';
 import { mkdirSync } from 'node:fs';
 
 const reg = loadRegistry();
@@ -183,4 +183,37 @@ test('starter: AGENTS.md gives a library command that matches where the kit vend
   const out = withLibraryCommand(`# app\n\n${block}`, { vendored: '.opensilk/bizcity-platform', release: '1.0.0' });
   assert.ok(out.endsWith(block), 'the shared block is unchanged');
   assert.ok(out.indexOf('library-agent.mjs') < out.indexOf('bizcity:loi-truoc'));
+});
+
+// [2026-12-13 02:39 AM Johnny Chu - Chu Hoàng Anh] BAS-09
+test('starter: retrofit keeps one source per slot (mapped, other accepted place, other letter case)', () => {
+  const project = starterProject([]);
+  const tpl = join(project, '.opensilk', starterSrc[0], starterSrc[1].starter);
+  const put = (root, rel, body) => { mkdirSync(join(root, rel, '..'), { recursive: true }); writeFileSync(join(root, rel), body); };
+  for (const f of ['CONTRIBUTING.md', 'docs/00-CANON.md', 'docs/ACCEPTANCE.md', 'docs/BUSINESS-SPEC.md', 'docs/architecture/DOMAIN-MODEL.md', 'docs/architecture/README.md', '.github/pull_request_template.md']) put(tpl, f, 'template\n');
+  put(project, 'docs/ARCHITECTURE.md', '# kt\n<!-- bizcity:khung@1 — x -->\n| Ô khuôn | Tệp thật | Ghi chú |\n|---|---|---|\n| DOMAIN-MODEL | `docs/spine.md` | |\n| BUSINESS-SPEC | NOT_APPLICABLE | hạ tầng |\n<!-- /bizcity:khung -->\n');
+  put(project, 'docs/spine.md', 'mine\n');
+  put(project, '.github/CONTRIBUTING.md', 'mine\n');
+  put(project, '.github/PULL_REQUEST_TEMPLATE.md', 'mine\n');
+  assert.deepEqual(mappedSlots(project), { 'DOMAIN-MODEL': 'docs/spine.md', 'BUSINESS-SPEC': 'NOT_APPLICABLE' });
+  const out = starter(reg, { project });
+  assert.deepEqual(out.written, ['AGENTS.md', 'docs/00-CANON.md', 'docs/ACCEPTANCE.md', 'docs/CAPABILITY-MAP.md']);
+  assert.deepEqual(out.keptAs, { '.github/pull_request_template.md': '.github/PULL_REQUEST_TEMPLATE.md', 'CONTRIBUTING.md': '.github/CONTRIBUTING.md', 'docs/BUSINESS-SPEC.md': 'NOT_APPLICABLE', 'docs/architecture/DOMAIN-MODEL.md': 'docs/spine.md', 'docs/architecture/README.md': 'docs/ARCHITECTURE.md' });
+  assert.equal(readFileSync(join(project, '.github', 'PULL_REQUEST_TEMPLATE.md'), 'utf8'), 'mine\n');
+  assert.equal(existingFor(project, 'docs/ACCEPTANCE.md'), 'docs/ACCEPTANCE.md');
+  assert.deepEqual(starter(reg, { project }).written, [], 're-run writes nothing');
+});
+
+test('starter: fills app id, core release and standards commit; leaves the rest to people', () => {
+  const facts = { id: 'kho-nho', release: '0.8.0-beta.22', standards: 'abc' };
+  assert.deepEqual(JSON.parse(fillFacts('bizcity.app.json', '{"id":"ten-app","name":"Tên app","repo":"chu-repo/ten-app"}', facts)), { id: 'kho-nho', name: 'kho-nho', repo: 'chu-repo/kho-nho' });
+  assert.equal(fillFacts('docs/00-CANON.md', '| Lõi | <từ package.json> |\n| bizcity-platform (chuẩn, khối chung) | <SHA> |', facts), '| Lõi | `v0.8.0-beta.22` |\n| bizcity-platform (chuẩn, khối chung) | `abc` |');
+  assert.equal(fillFacts('docs/BUSINESS-SPEC.md', 'ten-app', facts), 'ten-app');
+});
+
+test('capability map rows: only what the plan asks for, never the kit out-of-scope list', () => {
+  const p = plan(reg, { project: tmp(), need: [firstNeed] });
+  const rows = capabilityRows(p, '1.0.0', { status: 'ok' });
+  assert.equal(rows.length, p.reuse.length + p.notYetAvailable.length);
+  for (const d of p.customWork?.domains ?? []) assert.ok(!rows.some((r) => r.startsWith(`| ${d} |`)), d);
 });

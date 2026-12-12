@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- `starter` installs the full repo skeleton: architecture (layers, forbidden shortcuts, trust boundary), domain model, `CONTRIBUTING.md` and `bizcity.app.json`, with the app id, core release and standards commit filled in. <!-- [2026-12-13 02:40 AM Johnny Chu - Chu Hoàng Anh] BAS-09 -->
+- Retrofit: a repo that already has documents keeps one source per slot. `starter` reads the `bizcity:khung@1` table, the other accepted places and other letter cases (`PULL_REQUEST_TEMPLATE.md`), and reports them in `keptAs`.
+- The capability map no longer gets rows from the kit's out-of-scope list; unknown `--need` values are reported.
+- `bizcity-platform` pin moved to `79e2ae8` (bizcity_app_skeleton@1 1.2.0).
+
 - Pins: open-silk `v0.8.0-beta.21` → `v0.8.0-beta.22`; bizcity-platform (standards and library) → `d83f0add`.
 
 - `bizcity-platform` pin moved to `d83f0ad`: a library search for "manager approves a transfer" now finds the core `Workflow`. <!-- [2026-12-13 01:12 AM Johnny Chu - Chu Hoàng Anh] LIB-LOOKUP -->
