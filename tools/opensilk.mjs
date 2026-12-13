@@ -321,14 +321,15 @@ const SLOT_OF = {
   'CONTRIBUTING.md': { slot: 'CONTRIBUTING', also: ['.github/CONTRIBUTING.md'] },
 };
 
-/** Slots the repo maps (or marks NOT_APPLICABLE) in its `bizcity:khung@1` table: { SLOT: 'path' | 'NOT_APPLICABLE' }. */
+// [2026-12-13 07:40 PM Johnny Chu - Chu Hoàng Anh] MAT-11 — marker renamed to bizcity:skeleton@1; repos still on bizcity:khung@1 are read the same way
+/** Slots the repo maps (or marks NOT_APPLICABLE) in its `bizcity:skeleton@1` table (old marker `bizcity:khung@1` too): { SLOT: 'path' | 'NOT_APPLICABLE' }. */
 export function mappedSlots(project) {
   const out = {};
   for (const f of ['docs/architecture/README.md', 'docs/ARCHITECTURE.md']) {
     const at = join(project, f);
-    const m = existsSync(at) && /<!-- bizcity:khung@1[^\n]*\n([\s\S]*?)<!-- \/bizcity:khung -->/.exec(readFileSync(at, 'utf8'));
+    const m = existsSync(at) && /<!-- bizcity:(skeleton|khung)@1[^\n]*\n([\s\S]*?)<!-- \/bizcity:\1 -->/.exec(readFileSync(at, 'utf8'));
     if (!m) continue;
-    for (const line of m[1].split(/\r?\n/)) {
+    for (const line of m[2].split(/\r?\n/)) {
       const [slot, target] = line.split('|').slice(1, 3).map((c) => c.trim());
       if (/\bNOT_APPLICABLE\b/.test(target ?? '')) out[slot] = 'NOT_APPLICABLE';
       else { const p = /`([^`]+)`/.exec(target ?? ''); if (p) out[slot] = p[1]; }
@@ -414,7 +415,7 @@ export function starter(reg, { project, need = [], dryRun }) {
     capabilityMap: { rows: rows.length, ...(mapKept && rows.length ? { kept: true, mergeByHand: rows } : {}) },
     next: [
       'fill docs/BUSINESS-SPEC.md with the user (examples with numbers); check bizcity.app.json (id, name, repo, axes)',
-      ...(kept.length && !Object.keys(mapped).length ? ['this repo already has documents: in docs/architecture/README.md point each skeleton slot (table bizcity:khung@1) at the document that already fills it, and delete template files that would be a second copy'] : []),
+      ...(kept.length && !Object.keys(mapped).length ? ['this repo already has documents: in docs/architecture/README.md point each skeleton slot (table bizcity:skeleton@1) at the document that already fills it, and delete template files that would be a second copy'] : []),
       `check the skeleton: node ${vendorDir(src.id)}/tools/standard-check.mjs --repo . (SC-STD-6 and SC-STD-7 only warn)`,
       index.status === 'ok'
         ? `search the library for each docs/CAPABILITY-MAP.md row: node ${vendorDir(src.id)}/tools/library-agent.mjs search "<intent>" --release ${release}`

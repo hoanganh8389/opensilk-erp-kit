@@ -196,6 +196,9 @@ test('starter: retrofit keeps one source per slot (mapped, other accepted place,
   put(project, '.github/CONTRIBUTING.md', 'mine\n');
   put(project, '.github/PULL_REQUEST_TEMPLATE.md', 'mine\n');
   assert.deepEqual(mappedSlots(project), { 'DOMAIN-MODEL': 'docs/spine.md', 'BUSINESS-SPEC': 'NOT_APPLICABLE' });
+  const renamed = tmp();
+  put(renamed, 'docs/ARCHITECTURE.md', '<!-- bizcity:skeleton@1 — x -->\n| Slot | Real file |\n|---|---|\n| DOMAIN-MODEL | `docs/spine.md` |\n<!-- /bizcity:skeleton -->\n');
+  assert.deepEqual(mappedSlots(renamed), { 'DOMAIN-MODEL': 'docs/spine.md' });
   const out = starter(reg, { project });
   assert.deepEqual(out.written, ['AGENTS.md', 'docs/00-CANON.md', 'docs/ACCEPTANCE.md', 'docs/CAPABILITY-MAP.md']);
   assert.deepEqual(out.keptAs, { '.github/pull_request_template.md': '.github/PULL_REQUEST_TEMPLATE.md', 'CONTRIBUTING.md': '.github/CONTRIBUTING.md', 'docs/BUSINESS-SPEC.md': 'NOT_APPLICABLE', 'docs/architecture/DOMAIN-MODEL.md': 'docs/spine.md', 'docs/architecture/README.md': 'docs/ARCHITECTURE.md' });
