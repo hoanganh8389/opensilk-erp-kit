@@ -82,7 +82,7 @@
       "role": "standards and Business App Starter docs (bizcity-platform PHASE-006)",
       "repo": "https://github.com/hoanganh8389/bizcity-platform.git",
       "ref": "main",
-      "commit": "79e2ae8111ea9f0af4b41833528fca486b745e6c",
+      "commit": "d40006364b536524206b8b461de130500c4438e0",
       "license": "GPL-2.0-or-later",
       "readFirst": ["templates/business-app-starter/README.md", "skills/library-first/SKILL.md"],
       "starter": "templates/business-app-starter",
