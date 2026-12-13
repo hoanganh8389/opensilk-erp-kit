@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `bizcity-platform` pin moved to `0858897`: a new app now gets the current Silk Thread rule (thread committed in the same PR as the business change, credit to the person directing the session, tool updated when missing).
 - Silk Thread (MAT-11): `starter` now adds the empty `docs/silk/` skeleton and the shared `AGENTS.md` rule that keeps one link-only note per business capability. The skeleton map marker is `bizcity:skeleton@1` (the old `bizcity:khung@1` is still read).
 - `bizcity-platform` pin moved to `d400063`.
 - `starter` installs the full repo skeleton: architecture (layers, forbidden shortcuts, trust boundary), domain model, `CONTRIBUTING.md` and `bizcity.app.json`, with the app id, core release and standards commit filled in. <!-- [2026-12-13 02:40 AM Johnny Chu - Chu Hoàng Anh] BAS-09 -->
