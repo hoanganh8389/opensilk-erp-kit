@@ -13,7 +13,8 @@
   "intents": [
     "build-erp-with-ai",
     "multi-tenant-erp",
-    "agent-skills"
+    "agent-skills",
+    "less-rebuilding"
   ],
   "foundations": [
     {
