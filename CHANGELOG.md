@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `bizcity-platform` pin moved to `8efbc31`: a new app starts with the business specification entry page (20-section template from open-silk) and the rule that takes a specification to code, tests and a Silk Thread in one PR. <!-- [2026-12-14 09:06 PM Johnny Chu - Chu Hoàng Anh] BIZ-SPEC-CORE -->
 - `bizcity-platform` pin moved to `39a4d80`: a new app can find Silk Threads of other repos in the Open Library before building.
 - `bizcity-platform` pin moved to `0858897`: a new app now gets the current Silk Thread rule (thread committed in the same PR as the business change, credit to the person directing the session, tool updated when missing).
 - Silk Thread (MAT-11): `starter` now adds the empty `docs/silk/` skeleton and the shared `AGENTS.md` rule that keeps one link-only note per business capability. The skeleton map marker is `bizcity:skeleton@1` (the old `bizcity:khung@1` is still read).
