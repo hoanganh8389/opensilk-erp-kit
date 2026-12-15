@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `bizcity-platform` pin moved to `b7c2501`: a new app can read a Silk Thread within a token budget (`silk.mjs project <id> --level --budget`), and its AGENTS.md says what to do on `BUDGET_TOO_SMALL`, open decisions and conflicts. <!-- [2026-12-15 04:29 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-03 -->
 - `bizcity-platform` pin moved to `5e8c599`: a new app finds three more Business Silks (fixed selling price, combo identity, FIFO costing). <!-- [2026-12-14 09:34 PM Johnny Chu - Chu Hoàng Anh] MAT-13 -->
 - `bizcity-platform` pin moved to `8efbc31`: a new app starts with the business specification entry page (20-section template from open-silk) and the rule that takes a specification to code, tests and a Silk Thread in one PR. <!-- [2026-12-14 09:06 PM Johnny Chu - Chu Hoàng Anh] BIZ-SPEC-CORE -->
 - `bizcity-platform` pin moved to `39a4d80`: a new app can find Silk Threads of other repos in the Open Library before building.
