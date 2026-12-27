@@ -1,4 +1,4 @@
-# OpenSilk ERP Kit
+# Open Backend ERP Kit
 
 **English** · [Tiếng Việt](README.vi.md)
 
@@ -12,7 +12,7 @@
 - **Own your customers** — [Open Cake](https://github.com/hoanganh8389/open-cake).
 - **Own your sales** — [Open-Kiot](https://github.com/hoanganh8389/open-kiot) & [Open POS](https://github.com/hoanganh8389/open-pos).
 - **Own your numbers** — [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan).
-- **Own your technology** — [OpenSilk](https://github.com/hoanganh8389/open-silk).
+- **Own your technology** — [Open Backend](https://github.com/hoanganh8389/open-silk).
 
 **This repo: Reuse Business Foundations.**
 
@@ -24,15 +24,15 @@
 >
 > **Agent Less. Build More.** Why pay AI to solve the same problem twice?
 >
-> - **Less Rebuilding:** reuse the OpenSilk foundation.
+> - **Less Rebuilding:** reuse the Open Backend foundation.
 > - **Less Rewriting:** reuse capabilities from Open BA.
 > - **Less Rediscovery:** reuse business knowledge through Silk Threads.
 >
 > **This repo — Less Rebuilding:** an ERP starting point on the core.
 >
-> [Try AgentLess Skill](https://github.com/hoanganh8389/agentless-skill#quick-start) · [OpenSilk](https://github.com/hoanganh8389/open-silk) · [Open BA](https://bizcity.vn/open-library/) · [See the benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks/blob/main/BENCHMARKS.md)
+> [Try AgentLess Skill](https://github.com/hoanganh8389/agentless-skill#quick-start) · [Open Backend](https://github.com/hoanganh8389/open-silk) · [Open BA](https://bizcity.vn/open-library/) · [See the benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks/blob/main/BENCHMARKS.md)
 >
-> **OpenSilk — The open-source Neuralese framework for accumulating real-world business expertise for AI-built, accounting-connected software.** Open Neuralese, our open semantic standard for helping AI agents find and reuse business knowledge and capabilities, is a draft today. Correct books. Your own data.
+> **Open Backend — An open-source, self-hostable, experience-driven backend for developers and AI agents.** Open Neuralese, our open semantic standard for helping AI agents find and reuse business knowledge and capabilities, is a draft today. Correct books. Your own data.
 <!-- opensilk:value:end -->
 
 <!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 1: opening that talks to developers, no aside next to the slogan -->
@@ -40,16 +40,16 @@
 
 **Start with 90% done. Just add your business document.** Own your code. Own your data.
 
-ERPs fail when every module invents its own customers, items and documents. OpenSilk ERP Kit gives Claude Code, Cursor, Codex, Gemini CLI and other coding agents a pinned set of apps that already share one spine: immutable identities, business documents, one ledger. The agent connects them and builds what is unique to your business. You stay in control of every app and its data, you save the time and tokens of rebuilding sales, stock and accounting plumbing, and you package a multi-tenant ERP starter kit you own.
+ERPs fail when every module invents its own customers, items and documents. Open Backend ERP Kit gives Claude Code, Cursor, Codex, Gemini CLI and other coding agents a pinned set of apps that already share one spine: immutable identities, business documents, one ledger. The agent connects them and builds what is unique to your business. You stay in control of every app and its data, you save the time and tokens of rebuilding sales, stock and accounting plumbing, and you package a multi-tenant ERP starter kit you own.
 
 <!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 2: the pain + Dual Trust two-axis table, real status -->
 ## The pain, and why Dual Trust
 
 AI can build a sales app very fast. But an app that runs is not necessarily correct about stock, debt, cost of goods and profit. An ERP multiplies that risk: sales, purchasing, stock and accounting each keep their own copy of the item and the customer, and the numbers drift apart.
 
-OpenSilk answers with two standards you can read and run, not a promise:
+Open Backend answers with two standards you can read and run, not a promise:
 
-| Technical Trust — OpenSilk Core | Business Trust — Business Specs + Open-Kế Toán |
+| Technical Trust — Open Backend Core | Business Trust — Business Specs + Open-Kế Toán |
 | --- | --- |
 | Security | Business standards |
 | Data integrity | Correct stock figures |
@@ -72,7 +72,7 @@ Measured:
 - **9 / 9** tests pass for this kit's `tools/opensilk.mjs` (`npm test`, 2026-12-08).
 - Token and time comparisons run in the open: method and tasks in [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).
 
-Time to a first working version of the main workflow (accounting, inventory, pawn shop, fashion store, CRM, an Excel file, a business document), from scratch versus on OpenSilk with and without a skill: see the [full table](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#numbers-we-may-say-and-how). Those times, and "90% done", are design targets.
+Time to a first working version of the main workflow (accounting, inventory, pawn shop, fashion store, CRM, an Excel file, a business document), from scratch versus on Open Backend with and without a skill: see the [full table](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#numbers-we-may-say-and-how). Those times, and "90% done", are design targets.
 
 <!-- opensilk:scoreboard:start -->
 ## Vision and scoreboard for AI-built business applications
@@ -95,7 +95,7 @@ Time to a first working version of the main workflow (accounting, inventory, paw
 | AP01 · Repeat adoption | ≥ 35 % | ≥ 60 % |
 | AP03 · Verified cross-app agent task rate | ≥ 90 % | ≥ 98 % |
 
-<sub>D90 and D365 targets. Live status, evidence and all 59 metrics: [OpenSilk Agent Adoption Scoreboard](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.md) · strategy: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
+<sub>D90 and D365 targets. Live status, evidence and all 59 metrics: [Open Backend Agent Adoption Scoreboard](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.md) · strategy: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
 <!-- opensilk:scoreboard:end -->
 
 <!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 4: quick start, commands verified in tools/opensilk.mjs -->
@@ -152,12 +152,12 @@ Exact status, limits and the files to read: [`opensilk.json`](opensilk.json).
 | [Clone Everything](https://github.com/hoanganh8389/clone-everything) | you have a one-page business document and want a simple app from it | `npx skills add hoanganh8389/clone-everything` |
 | [Excel to Anything](https://github.com/hoanganh8389/excel-to-anything) | your process lives in an Excel workbook | `npx skills add hoanganh8389/excel-to-anything` |
 | [Screenshot to Anything](https://github.com/hoanganh8389/screenshot-to-anything) | all you have is screenshots of the software you use today | `npx skills add hoanganh8389/screenshot-to-anything` |
-| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | you want every OpenSilk skill in one install, or the Claude Code plugin marketplace | `npx skills add hoanganh8389/opensilk-skills --skill opensilk-start` |
+| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | you want every Open Backend skill in one install, or the Claude Code plugin marketplace | `npx skills add hoanganh8389/opensilk-skills --skill opensilk-start` |
 
 Sample prompt once a skill is installed: *"Turn our order form in ./orders.xlsx into an app with the excel-to-anything skill. Read the workbook only."*
 
 <!-- opensilk:ecosystem:start -->
-## OpenSilk ecosystem
+## Open Backend ecosystem
 
 | Repo | Role | Reduces |
 | --- | --- | --- |
@@ -176,7 +176,7 @@ Sample prompt once a skill is installed: *"Turn our order form in ./orders.xlsx 
 | [screenshot-to-anything](https://github.com/hoanganh8389/screenshot-to-anything) | Screenshots of rented software → your own app | Less Rebuilding |
 | [html-to-anything](https://github.com/hoanganh8389/html-to-anything) | A Claude artifact link → a web page that remembers and shares | Less Rewriting |
 | [vibe-to-production](https://github.com/hoanganh8389/vibe-to-production) | The app you built with AI → evidence it is ready for production | Less Rebuilding |
-| [agentless-skill](https://github.com/hoanganh8389/agentless-skill) | Decision skill: the simplest safe route first, OpenSilk only when needed (experimental) | — |
+| [agentless-skill](https://github.com/hoanganh8389/agentless-skill) | Decision skill: the simplest safe route first, Open Backend only when needed (experimental) | — |
 | [open-silk](https://github.com/hoanganh8389/open-silk) | Foundation for accounting-connected business software, the part you do not rebuild (`@bizcity/*`) | Less Rebuilding |
 | [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Accounting engine (Vietnam, double-entry ledger) | Less Rediscovery |
 | [open-cake](https://github.com/hoanganh8389/open-cake) | Customer framework (web CRM) | Less Rediscovery |
@@ -212,7 +212,7 @@ Needs: `sales`, `purchasing`, `inventory`, `accounting`, `customers`, `pos`, `fi
 
 #### How do I build a POS system with Claude Code that also runs stock and accounting?
 
-Install this kit's skill and plan with `--need pos,inventory,accounting`. To build a POS system with Claude Code on OpenSilk, the agent writes the POS screens and connects them to the pinned ledger and item master instead of inventing them.
+Install this kit's skill and plan with `--need pos,inventory,accounting`. To build a POS system with Claude Code on Open Backend, the agent writes the POS screens and connects them to the pinned ledger and item master instead of inventing them.
 
 #### Is vibe coding business applications like an ERP realistic?
 
@@ -238,15 +238,15 @@ Kill one SaaS. Own your business.
 - **Own your customers** — [Open Cake](https://github.com/hoanganh8389/open-cake).
 - **Own your sales** — [Open-Kiot](https://github.com/hoanganh8389/open-kiot) & [Open POS](https://github.com/hoanganh8389/open-pos).
 - **Own your numbers** — [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan).
-- **Own your technology** — [OpenSilk](https://github.com/hoanganh8389/open-silk).
+- **Own your technology** — [Open Backend](https://github.com/hoanganh8389/open-silk).
 
 Start with 90% done. Aim for up to 90% fewer AI tokens.
 
 Tools of the campaign: [Clone Everything](https://github.com/hoanganh8389/clone-everything) · [Excel to Anything](https://github.com/hoanganh8389/excel-to-anything) · [Screenshot to Anything](https://github.com/hoanganh8389/screenshot-to-anything) · [HTML to Anything](https://github.com/hoanganh8389/html-to-anything) · [AgentLess](https://github.com/hoanganh8389/agentless-skill).
 
-**[Powered by OpenSilk](https://github.com/hoanganh8389/open-silk).**
+**[Powered by Open Backend](https://github.com/hoanganh8389/open-silk).**
 
-⭐ [Star OpenSilk on GitHub](https://github.com/hoanganh8389/open-silk) · [Report an issue](https://github.com/hoanganh8389/opensilk-erp-kit/issues) — Built in the open by the OpenSilk maintainers.
+⭐ [Star Open Backend on GitHub](https://github.com/hoanganh8389/open-silk) · [Report an issue](https://github.com/hoanganh8389/opensilk-erp-kit/issues) — Built in the open by the Open Backend maintainers.
 <!-- opensilk:footer:end -->
 
 <!-- opensilk:contact:start -->
